@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (${{ matrix.os }} / Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check Web Explorer JavaScript syntax
+        run: |
+          node --check web_explorer/inbox.js
+          node --check web_explorer/explorer.js
+          node --check web_explorer/graph.js
+
+      - name: Check launcher shell script syntax
+        run: |
+          bash -n install.command
+          bash -n start_explorer.command
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Verify CLI entrypoints and zero cold-load from /tmp
+        run: |
+          cd /tmp
+          synapse --help
+          synapse-mcp --help
+          synapse-explorer --help
+          python -c "
+          import sys
+          import synapse_core.interfaces.cli
+          heavy = {'starlette', 'uvicorn', 'mcp', 'onnxruntime', 'tokenizers', 'numpy', 'apsw'}
+          loaded = heavy.intersection(sys.modules)
+          assert not loaded, f'Heavy modules cold-loaded by CLI: {sorted(loaded)}'
+          print('CLI zero-cold-load verified.')
+          "
+
+      - name: Run full unit test suite
+        run: pytest -q tests/unit/
+
+      - name: Run deterministic Eval gates (skipping local ONNX weight benchmark)
+        run: |
+          pytest -q \
+            tests/eval_suite/test_eval_phase1.py \
+            tests/eval_suite/test_eval_phase2.py \
+            tests/eval_suite/test_eval_phase3.py \
+            tests/eval_suite/test_eval_phase4_acl.py \
+            tests/eval_suite/test_eval_phase4_ir.py

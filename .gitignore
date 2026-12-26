@@ -1,0 +1,34 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local derived indexes, databases & model weights
+.synapse/
+*.db
+*.db-wal
+*.db-shm
+*.onnx
+
+# Secrets, vault configs & local runtime state (NEVER commit!)
+vault.yaml
+vault_keys.json
+*.key
+*.pem
+.env
+.env.*
+
+# Logs & OS artifacts
+logs/
+.DS_Store
+Thumbs.db

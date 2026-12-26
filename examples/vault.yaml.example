@@ -1,0 +1,47 @@
+# VESTIGE (Synapse-Core v2.1.2) — Example Vault Caller Configuration
+#
+# Copy this file to <vault_root>/vault.yaml and set strict permissions:
+#   chmod 600 <vault_root>/vault.yaml
+#
+# SECURITY RULES:
+# - Store ONLY 64-character lowercase hex SHA-256 digests in `token_sha256`.
+# - NEVER place plaintext tokens, API keys, or Recovery Keys in this file.
+# - NEVER commit your real `vault.yaml` to Git.
+#
+# Generate a high-entropy token and its SHA-256 digest locally:
+#   python3 -c 'import hashlib, secrets; t = secrets.token_urlsafe(32); print("TOKEN (save securely):", t); print("SHA256 (put in vault.yaml):", hashlib.sha256(t.encode()).hexdigest())'
+
+schema_version: "2.1.2"
+
+caller_profiles:
+  - profile_id: owner_human
+    allowed_capsules:
+      - "*"
+    max_privacy_level: vault_secret
+    allow_write: true
+    allow_frozen_read: true
+    allow_secret_unlock: true
+    is_human: true
+    token_sha256: "<REPLACE_WITH_64_HEX_SHA256_OF_OWNER_TOKEN>"
+
+  - profile_id: agent_assistant
+    allowed_capsules:
+      - cap_work
+      - cap_personal
+      - cap_learning
+    max_privacy_level: personal
+    allow_write: true
+    allow_frozen_read: false
+    allow_secret_unlock: false
+    is_human: false
+    token_sha256: "<REPLACE_WITH_64_HEX_SHA256_OF_AGENT_TOKEN>"
+
+  - profile_id: readonly_viewer
+    allowed_capsules:
+      - cap_learning
+    max_privacy_level: public
+    allow_write: false
+    allow_frozen_read: false
+    allow_secret_unlock: false
+    is_human: false
+    token_sha256: "<REPLACE_WITH_64_HEX_SHA256_OF_VIEWER_TOKEN>"

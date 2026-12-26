@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "synapse-core": {
+      "command": "/path/to/VESTIGE/.venv/bin/python",
+      "args": [
+        "-m",
+        "synapse_core.interfaces.mcp_server",
+        "--vault",
+        "/path/to/Synapse-Memory-Vault",
+        "--code-root",
+        "/path/to/VESTIGE",
+        "--caller-profile",
+        "agent_assistant"
+      ],
+      "env": {
+        "PYTHONPATH": "/path/to/VESTIGE"
+      }
+    }
+  }
+}

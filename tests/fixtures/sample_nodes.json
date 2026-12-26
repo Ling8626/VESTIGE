@@ -1,0 +1,362 @@
+{
+  "dataset_version": "1.0.0",
+  "schema_version": "2.1.2",
+  "random_seed": 20261211,
+  "description": "Domain-agnostic synthetic Task 1.2 fixtures for Synapse-Core v2.1.2 core data models.",
+  "capsules": [
+    {
+      "capsule_id": "cap_workspace_alpha",
+      "schema_version": "2.1.2",
+      "rigor_profile": "strict",
+      "capsule_status": "active",
+      "frozen_at": null,
+      "created_at": "2026-12-11T08:00:00Z"
+    },
+    {
+      "capsule_id": "cap_journal_beta",
+      "schema_version": "2.1.2",
+      "rigor_profile": "fluid",
+      "capsule_status": "distilling",
+      "frozen_at": null,
+      "created_at": "2026-12-10T08:00:00Z"
+    },
+    {
+      "capsule_id": "cap_archive_gamma",
+      "schema_version": "2.1.2",
+      "rigor_profile": "balanced",
+      "capsule_status": "frozen",
+      "frozen_at": "2026-12-11T09:00:00Z",
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "01JEXX00000000000000000001",
+      "schema_version": "2.1.2",
+      "capsule_id": "core_self",
+      "zone": "preference",
+      "scope": "core_self",
+      "entity_ref": null,
+      "title": "Concise structured decision summaries",
+      "content": "Prefer concise bulleted trade-offs before final recommendations.",
+      "binding_scope": "entity_default",
+      "slot_key": "communication.summary_style",
+      "context_id": null,
+      "initial_status": "active",
+      "supersedes": null,
+      "reverted_from": null,
+      "relations": [],
+      "trust_tier": "verified",
+      "provenance": {
+        "source_type": "manual",
+        "source_id": "owner_setup_001",
+        "locator": "line:1",
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "captured_at": "2026-12-11T08:05:00Z",
+        "verified_by": "human:owner"
+      },
+      "created_at": "2026-12-11T08:05:00Z",
+      "privacy_level": "personal",
+      "public_alias": null,
+      "modalities": [],
+      "context_triggers": []
+    },
+    {
+      "id": "01JEXX00000000000000000002",
+      "schema_version": "2.1.2",
+      "capsule_id": "core_self",
+      "zone": "procedural",
+      "scope": "core_self",
+      "entity_ref": null,
+      "title": "Pre-commit checklist candidate",
+      "content": "Abstract workflow candidate distilled across multiple capsules.",
+      "binding_scope": "standalone",
+      "slot_key": null,
+      "context_id": null,
+      "initial_status": "candidate",
+      "supersedes": null,
+      "reverted_from": null,
+      "relations": [],
+      "trust_tier": "inferred",
+      "provenance": null,
+      "created_at": "2026-12-11T08:10:00Z",
+      "privacy_level": "personal",
+      "public_alias": null,
+      "modalities": [],
+      "context_triggers": []
+    },
+    {
+      "id": "01JEXX00000000000000000003",
+      "schema_version": "2.1.2",
+      "capsule_id": "cap_workspace_alpha",
+      "zone": "summary",
+      "scope": "capsule",
+      "entity_ref": null,
+      "title": "Q4 milestone synthesis",
+      "content": "Consolidated milestone review for synthetic workspace alpha.",
+      "binding_scope": "standalone",
+      "slot_key": null,
+      "context_id": null,
+      "initial_status": "active",
+      "supersedes": null,
+      "reverted_from": null,
+      "relations": [
+        {
+          "type": "DERIVED_FROM",
+          "target_id": "01JEXX00000000000000000004",
+          "weight": 0.85
+        }
+      ],
+      "trust_tier": "observed",
+      "provenance": null,
+      "created_at": "2026-12-11T08:15:00.250000Z",
+      "privacy_level": "public",
+      "public_alias": null,
+      "modalities": [],
+      "context_triggers": [
+        {
+          "intents": ["review_milestone"],
+          "keywords": ["Q4", "milestone"],
+          "priority": 60,
+          "cooldown_sec": 3600,
+          "quiet_hours": ["23:00", "07:00"],
+          "max_daily_fires": 3
+        }
+      ],
+      "x_future_extension_field": "preserve-me-v212"
+    },
+    {
+      "id": "01JEXX00000000000000000004",
+      "schema_version": "2.1.2",
+      "capsule_id": "cap_workspace_alpha",
+      "zone": "factual",
+      "scope": "entity_sandbox",
+      "entity_ref": "entity:alpha_partner",
+      "title": "Default delivery specification v1",
+      "content": "Baseline synthetic specification for entity alpha_partner.",
+      "binding_scope": "entity_default",
+      "slot_key": "spec.delivery_mode",
+      "context_id": null,
+      "initial_status": "active",
+      "supersedes": null,
+      "reverted_from": null,
+      "relations": [],
+      "trust_tier": "verified",
+      "provenance": {
+        "source_type": "document",
+        "source_id": "doc_synth_004",
+        "locator": "page:2",
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "captured_at": "2026-12-11T08:20:00Z",
+        "verified_by": "human:owner"
+      },
+      "created_at": "2026-12-11T08:20:00Z",
+      "privacy_level": "personal",
+      "public_alias": null,
+      "modalities": [
+        {
+          "modality": "document",
+          "uri": "assets/doc_synth_004.pdf",
+          "mime_type": "application/pdf",
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "size_bytes": 4096,
+          "encrypted": false
+        }
+      ],
+      "context_triggers": []
+    },
+    {
+      "id": "01JEXX00000000000000000005",
+      "schema_version": "2.1.2",
+      "capsule_id": "cap_workspace_alpha",
+      "zone": "factual",
+      "scope": "entity_sandbox",
+      "entity_ref": "entity:alpha_partner",
+      "title": "One-off project override",
+      "content": "Temporary override strictly scoped to ctx_batch_2026_12.",
+      "binding_scope": "context_override",
+      "slot_key": "spec.delivery_mode",
+      "context_id": "ctx_batch_2026_12",
+      "initial_status": "active",
+      "supersedes": null,
+      "reverted_from": null,
+      "relations": [
+        {
+          "type": "CAUSED_BY",
+          "target_id": "01JEXX00000000000000000004",
+          "weight": 1.0
+        }
+      ],
+      "trust_tier": "verified",
+      "provenance": null,
+      "created_at": "2026-12-11T08:25:00Z",
+      "privacy_level": "personal",
+      "public_alias": null,
+      "modalities": [],
+      "context_triggers": []
+    },
+    {
+      "id": "01JEXX00000000000000000006",
+      "schema_version": "2.1.2",
+      "capsule_id": "cap_workspace_alpha",
+      "zone": "factual",
+      "scope": "entity_sandbox",
+      "entity_ref": "entity:alpha_partner",
+      "title": "Append-only rollback to v1",
+      "content": "Reverted back to baseline v1 without mutating historical files.",
+      "binding_scope": "entity_default",
+      "slot_key": "spec.delivery_mode",
+      "context_id": null,
+      "initial_status": "active",
+      "supersedes": "01JEXX00000000000000000005",
+      "reverted_from": "01JEXX00000000000000000004",
+      "relations": [],
+      "trust_tier": "verified",
+      "provenance": null,
+      "created_at": "2026-12-11T08:30:00Z",
+      "privacy_level": "personal",
+      "public_alias": null,
+      "modalities": [],
+      "context_triggers": []
+    },
+    {
+      "id": "01JEXX00000000000000000007",
+      "schema_version": "2.1.2",
+      "capsule_id": "cap_9f3a1c02b8e4",
+      "zone": "factual",
+      "scope": "capsule",
+      "entity_ref": null,
+      "title": "SYNTHETIC_SECRET_TITLE_DO_NOT_LEAK",
+      "content": "SYNTHETIC_SECRET_BODY_TOKEN_99999",
+      "binding_scope": "standalone",
+      "slot_key": null,
+      "context_id": null,
+      "initial_status": "active",
+      "supersedes": null,
+      "reverted_from": null,
+      "relations": [],
+      "trust_tier": "verified",
+      "provenance": null,
+      "created_at": "2026-12-11T08:35:00Z",
+      "privacy_level": "vault_secret",
+      "modalities": [
+        {
+          "modality": "binary",
+          "uri": "vault/secret_blob_007.enc",
+          "mime_type": "application/octet-stream",
+          "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "size_bytes": 256,
+          "encrypted": true
+        }
+      ],
+      "context_triggers": [],
+      "x_secret_extra": "SYNTHETIC_SECRET_EXTRA_DO_NOT_LEAK"
+    },
+    {
+      "id": "01JEXX00000000000000000008",
+      "schema_version": "2.1.2",
+      "capsule_id": "cap_semantic_name",
+      "zone": "episodic",
+      "scope": "capsule",
+      "entity_ref": null,
+      "title": "SEMANTIC_CAPSULE_SECRET_TITLE",
+      "content": "SEMANTIC_CAPSULE_SECRET_CONTENT",
+      "binding_scope": "standalone",
+      "slot_key": null,
+      "context_id": null,
+      "initial_status": "active",
+      "supersedes": null,
+      "reverted_from": null,
+      "relations": [],
+      "trust_tier": "observed",
+      "provenance": null,
+      "created_at": "2026-12-11T08:40:00Z",
+      "privacy_level": "vault_secret",
+      "public_alias": "User-Declared-Public-Label",
+      "modalities": [],
+      "context_triggers": []
+    }
+  ],
+  "legacy_v210_node": {
+    "id": "01JEXX00000000000000000009",
+    "schema_version": "2.1.0",
+    "capsule_id": "cap_journal_beta",
+    "zone": "working",
+    "scope": "capsule",
+    "entity_ref": null,
+    "title": "Legacy v2.1.0 note",
+    "content": "Migrated smoothly from schema 2.1.0 to 2.1.2.",
+    "status": "candidate",
+    "trust_tier": "inferred",
+    "created_at": "2026-12-11T07:00:00Z",
+    "legacy_custom_meta": {
+      "origin": "v210_fixture"
+    }
+  },
+  "edges": [
+    {
+      "source_id": "01JEXX00000000000000000003",
+      "target_id": "01JEXX00000000000000000004",
+      "edge_type": "DERIVED_FROM",
+      "weight": 0.85,
+      "derived": false
+    },
+    {
+      "source_id": "01JEXX00000000000000000005",
+      "target_id": "01JEXX00000000000000000006",
+      "edge_type": "SUPERSEDED_BY",
+      "weight": 1.0,
+      "derived": true
+    }
+  ],
+  "state_events": [
+    {
+      "event_id": "01JEXX10000000000000000001",
+      "schema_version": "2.1.2",
+      "event_type": "APPROVE",
+      "target_node_id": "01JEXX00000000000000000002",
+      "actor": "human:owner",
+      "created_at": "2026-12-11T09:00:00Z",
+      "prev_event_hash": null,
+      "expected_predecessor_id": null,
+      "resolved_conflict_event_ids": [],
+      "reason": "Verified abstract workflow."
+    },
+    {
+      "event_id": "01JEXX10000000000000000002",
+      "schema_version": "2.1.2",
+      "event_type": "RESOLVE_CONFLICT",
+      "target_node_id": "01JEXX00000000000000000006",
+      "actor": "human:owner",
+      "created_at": "2026-12-11T09:05:00Z",
+      "prev_event_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "expected_predecessor_id": "01JEXX00000000000000000005",
+      "resolved_conflict_event_ids": [
+        "01JEXX10000000000000000001"
+      ],
+      "reason": "Selected canonical lineage after cross-device fork audit."
+    }
+  ],
+  "feedback_events": [
+    {
+      "event_id": "01JEXX20000000000000000001",
+      "schema_version": "2.1.2",
+      "target_node_id": "01JEXX00000000000000000004",
+      "feedback_type": "adopt",
+      "actor": "caller:agent_demo",
+      "created_at": "2026-12-11T09:10:00Z",
+      "query_ref": "q_synth_01",
+      "reason": null
+    },
+    {
+      "event_id": "01JEXX20000000000000000002",
+      "schema_version": "2.1.2",
+      "target_node_id": "01JEXX00000000000000000003",
+      "feedback_type": "wrong",
+      "actor": "human:owner",
+      "created_at": "2026-12-11T09:15:00Z",
+      "query_ref": "q_synth_02",
+      "reason": "Outdated synthesis figure."
+    }
+  ]
+}

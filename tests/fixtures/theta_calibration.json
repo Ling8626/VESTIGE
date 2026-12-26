@@ -1,0 +1,461 @@
+{
+  "dataset_version": "1.0.0",
+  "schema_version": "2.1.2",
+  "random_seed": 20261211,
+  "split": "calibration_only",
+  "scoring_config_version": "lexical-v2.1.2-1",
+  "model_gen_id": null,
+  "description": "Physically isolated synthetic calibration corpus for locking theta_lexical without touching fts_matrix.json.",
+  "corpus": [
+    {
+      "id": "CAL-001",
+      "title": "晨间阅读习惯",
+      "content": "每天早晨安排三十分钟专注阅读，整理三点核心摘录。"
+    },
+    {
+      "id": "CAL-002",
+      "title": "手冲水温记录",
+      "content": "浅烘豆建议九十二度热水冲煮，萃取时间约两分十秒。"
+    },
+    {
+      "id": "CAL-003",
+      "title": "每周财务对账",
+      "content": "周日晚间核对账单明细，区分固定开支与弹性支出。"
+    },
+    {
+      "id": "CAL-004",
+      "title": "徒步装备清单",
+      "content": "单日轻装路线携带防风衣、头灯与两升饮用水。"
+    },
+    {
+      "id": "CAL-005",
+      "title": "书架分类规范",
+      "content": "纸质藏书按历史、传记与工具书三区编号存放。"
+    },
+    {
+      "id": "CAL-006",
+      "title": "厨房刀具保养",
+      "content": "碳钢厨刀清洗后立刻擦干并涂抹少量食用油防锈。"
+    },
+    {
+      "id": "CAL-007",
+      "title": "绿植浇水周期",
+      "content": "琴叶榕每周检查盆土干湿度，冬季减少浇水频次。"
+    },
+    {
+      "id": "CAL-008",
+      "title": "桌面理线方案",
+      "content": "使用桌下理线槽收纳电源适配器与显示器信号线。"
+    },
+    {
+      "id": "CAL-009",
+      "title": "长途飞行休息",
+      "content": "跨时区航班佩戴耳塞和眼罩，登机后按目的地作息调整。"
+    },
+    {
+      "id": "CAL-010",
+      "title": "家庭相册归类",
+      "content": "按年份与城市命名相册目录，定期导出双份冷备。"
+    },
+    {
+      "id": "CAL-011",
+      "title": "Python venv conventions",
+      "content": "Always isolate project dependencies inside a dedicated virtual environment."
+    },
+    {
+      "id": "CAL-012",
+      "title": "HTTP timeout policy",
+      "content": "Configure explicit connect and read timeouts for every outbound client."
+    },
+    {
+      "id": "CAL-013",
+      "title": "Git rebase hygiene",
+      "content": "Keep local feature commits atomic before squashing or rebasing."
+    },
+    {
+      "id": "CAL-014",
+      "title": "TLS certificate renewal",
+      "content": "Monitor certificate expiry thirty days ahead using automated probes."
+    },
+    {
+      "id": "CAL-015",
+      "title": "CSV encoding standard",
+      "content": "Export tabular spreadsheets in UTF-8 without BOM for cross-platform tools."
+    },
+    {
+      "id": "CAL-016",
+      "title": "YAML lint checklist",
+      "content": "Quote ambiguous scalar strings and enforce two-space indentation."
+    },
+    {
+      "id": "CAL-017",
+      "title": "DNS caching notes",
+      "content": "Respect upstream TTL values and avoid hardcoded resolver addresses."
+    },
+    {
+      "id": "CAL-018",
+      "title": "Cron jitter design",
+      "content": "Spread scheduled maintenance jobs with bounded jitter to avoid spikes."
+    },
+    {
+      "id": "CAL-019",
+      "title": "传感器型号 Z9-Mini",
+      "content": "温湿度节点采用Z9-Mini模块，支持5*10mm贴片封装与固件r1.4。"
+    },
+    {
+      "id": "CAL-020",
+      "title": "传感器型号 Z9-Mini-Plus",
+      "content": "增强型Z9-Mini-Plus模块提供双通道采样，固件r1.40兼容旧底板。"
+    },
+    {
+      "id": "CAL-021",
+      "title": "连接器规格 P4_B_8",
+      "content": "定制线束使用P4_B_8防水插头，严禁与P4-8通用端子混插。"
+    },
+    {
+      "id": "CAL-022",
+      "title": "连接器规格 P4-8",
+      "content": "标准工业机柜采用P4-8快拆端子，额定电流十安培。"
+    },
+    {
+      "id": "CAL-023",
+      "title": "电池组配置 4*21700",
+      "content": "便携电源内部采用4*21700电芯串联，搭配BMS保护板。"
+    },
+    {
+      "id": "CAL-024",
+      "title": "电池组配置 4x18650",
+      "content": "轻量应急灯具采用4x18650电池仓设计，支持快速更换。"
+    },
+    {
+      "id": "CAL-025",
+      "title": "镜头卡口参数 24/70",
+      "content": "日常挂机选用24/70恒定光圈变焦镜头，覆盖常用焦段。"
+    },
+    {
+      "id": "CAL-026",
+      "title": "无线遥控代号 R6",
+      "content": "客厅风扇配对R6红外遥控器，支持三挡风速切换。"
+    },
+    {
+      "id": "CAL-027",
+      "title": "声卡接口配置 TRS-6.35",
+      "content": "监听音箱通过平衡TRS-6.35线缆接入桌面音频接口。"
+    },
+    {
+      "id": "CAL-028",
+      "title": "投影幕布尺寸 16x9",
+      "content": "书房墙面预留16x9电动抗光幕布安装槽位。"
+    },
+    {
+      "id": "CAL-029",
+      "title": "打印耗材说明 PLA-Matte",
+      "content": "结构样件默认使用PLA-Matte哑光丝材，层高零点二毫米。"
+    },
+    {
+      "id": "CAL-030",
+      "title": "跨段隔离开标样本",
+      "content": "本段只记录书房灯光。\n开关位置移至门厅右侧。"
+    },
+    {
+      "id": "CAL-031",
+      "title": "跨字段隔离开标样本位于杭州",
+      "content": "仓库盘点安排在每月末最后一天完成。"
+    },
+    {
+      "id": "CAL-032",
+      "title": "跨句隔离开标样本",
+      "content": "先完成基础体检。报告归档至个人健康目录。"
+    },
+    {
+      "id": "CAL-033",
+      "title": "碎片不拼装型号样本",
+      "content": "备忘中提到代号 Z9 以及词条 Mini 但并非组合型号。"
+    },
+    {
+      "id": "CAL-034",
+      "title": "混排示例一",
+      "content": "部署采用TLS加密通道并验证CSV格式输出。"
+    },
+    {
+      "id": "CAL-035",
+      "title": "混排示例二",
+      "content": "样机搭载Z9-Mini芯片支持4x21700供电。"
+    },
+    {
+      "id": "CAL-036",
+      "title": "混排示例三",
+      "content": "本地环境启用Git钩子检查YAML语法规范。"
+    }
+  ],
+  "q_pos": [
+    {
+      "id": "CQ-P01",
+      "category": "zh_2char",
+      "query": "阅读",
+      "relevant_ids": [
+        "CAL-001"
+      ]
+    },
+    {
+      "id": "CQ-P02",
+      "category": "zh_2char",
+      "query": "对账",
+      "relevant_ids": [
+        "CAL-003"
+      ]
+    },
+    {
+      "id": "CQ-P03",
+      "category": "zh_2char",
+      "query": "浇水",
+      "relevant_ids": [
+        "CAL-007"
+      ]
+    },
+    {
+      "id": "CQ-P04",
+      "category": "zh_2char",
+      "query": "相册",
+      "relevant_ids": [
+        "CAL-010"
+      ]
+    },
+    {
+      "id": "CQ-P05",
+      "category": "zh_3plus",
+      "query": "手冲水温",
+      "relevant_ids": [
+        "CAL-002"
+      ]
+    },
+    {
+      "id": "CQ-P06",
+      "category": "zh_3plus",
+      "query": "徒步装备",
+      "relevant_ids": [
+        "CAL-004"
+      ]
+    },
+    {
+      "id": "CQ-P07",
+      "category": "zh_3plus",
+      "query": "桌面理线",
+      "relevant_ids": [
+        "CAL-008"
+      ]
+    },
+    {
+      "id": "CQ-P08",
+      "category": "zh_3plus",
+      "query": "刀具保养",
+      "relevant_ids": [
+        "CAL-006"
+      ]
+    },
+    {
+      "id": "CQ-P09",
+      "category": "en_short",
+      "query": "TLS",
+      "relevant_ids": [
+        "CAL-014",
+        "CAL-034"
+      ]
+    },
+    {
+      "id": "CQ-P10",
+      "category": "en_short",
+      "query": "CSV",
+      "relevant_ids": [
+        "CAL-015",
+        "CAL-034"
+      ]
+    },
+    {
+      "id": "CQ-P11",
+      "category": "en_short",
+      "query": "DNS",
+      "relevant_ids": [
+        "CAL-017"
+      ]
+    },
+    {
+      "id": "CQ-P12",
+      "category": "en_short",
+      "query": "YAML",
+      "relevant_ids": [
+        "CAL-016",
+        "CAL-036"
+      ]
+    },
+    {
+      "id": "CQ-P13",
+      "category": "model_exact",
+      "query": "Z9-Mini",
+      "relevant_ids": [
+        "CAL-019",
+        "CAL-035"
+      ]
+    },
+    {
+      "id": "CQ-P14",
+      "category": "model_exact",
+      "query": "Z9-Mini-Plus",
+      "relevant_ids": [
+        "CAL-020"
+      ]
+    },
+    {
+      "id": "CQ-P15",
+      "category": "model_exact",
+      "query": "P4_B_8",
+      "relevant_ids": [
+        "CAL-021"
+      ]
+    },
+    {
+      "id": "CQ-P16",
+      "category": "model_exact",
+      "query": "P4-8",
+      "relevant_ids": [
+        "CAL-021",
+        "CAL-022"
+      ]
+    },
+    {
+      "id": "CQ-P17",
+      "category": "model_exact",
+      "query": "4x21700",
+      "relevant_ids": [
+        "CAL-023",
+        "CAL-035"
+      ]
+    },
+    {
+      "id": "CQ-P18",
+      "category": "model_exact",
+      "query": "r1.4",
+      "relevant_ids": [
+        "CAL-019"
+      ]
+    },
+    {
+      "id": "CQ-P19",
+      "category": "model_exact",
+      "query": "24/70",
+      "relevant_ids": [
+        "CAL-025"
+      ]
+    },
+    {
+      "id": "CQ-P20",
+      "category": "model_exact",
+      "query": "R6",
+      "relevant_ids": [
+        "CAL-026"
+      ]
+    },
+    {
+      "id": "CQ-P21",
+      "category": "zh_en_mixed",
+      "query": "采用TLS加密",
+      "relevant_ids": [
+        "CAL-034"
+      ]
+    },
+    {
+      "id": "CQ-P22",
+      "category": "zh_en_mixed",
+      "query": "搭载Z9-Mini芯片",
+      "relevant_ids": [
+        "CAL-035"
+      ]
+    },
+    {
+      "id": "CQ-P23",
+      "category": "zh_en_mixed",
+      "query": "检查YAML语法",
+      "relevant_ids": [
+        "CAL-036"
+      ]
+    },
+    {
+      "id": "CQ-P24",
+      "category": "zh_en_mixed",
+      "query": "16*9电动",
+      "relevant_ids": [
+        "CAL-028"
+      ]
+    }
+  ],
+  "q_neg": [
+    {
+      "id": "CQ-N01",
+      "query": "火星殖民基地"
+    },
+    {
+      "id": "CQ-N02",
+      "query": "冰川地质钻探"
+    },
+    {
+      "id": "CQ-N03",
+      "query": "交响乐团编排"
+    },
+    {
+      "id": "CQ-N04",
+      "query": "深海潜艇声呐"
+    },
+    {
+      "id": "CQ-N05",
+      "query": "古代青铜铸造"
+    },
+    {
+      "id": "CQ-N06",
+      "query": "射电望远镜阵列"
+    },
+    {
+      "id": "CQ-N07",
+      "query": "热气球航线"
+    },
+    {
+      "id": "CQ-N08",
+      "query": "冰球守门员"
+    },
+    {
+      "id": "CQ-N09",
+      "query": "Terraform"
+    },
+    {
+      "id": "CQ-N10",
+      "query": "Elasticsearch"
+    },
+    {
+      "id": "CQ-N11",
+      "query": "WebAssembly"
+    },
+    {
+      "id": "CQ-N12",
+      "query": "Protobuf"
+    },
+    {
+      "id": "CQ-N13",
+      "query": "W9-Turbo"
+    },
+    {
+      "id": "CQ-N14",
+      "query": "8x9999"
+    },
+    {
+      "id": "CQ-N15",
+      "query": "灯光开关"
+    },
+    {
+      "id": "CQ-N16",
+      "query": "杭州仓库"
+    },
+    {
+      "id": "CQ-N17",
+      "query": "体检报告"
+    }
+  ]
+}

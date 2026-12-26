@@ -1,0 +1,2234 @@
+{
+  "dataset_version": "1.0.0",
+  "schema_version": "2.1.2",
+  "random_seed": 20261211,
+  "split": "evaluation_test",
+  "scoring_config_version": "lexical-v2.1.2-1",
+  "model_gen_id": null,
+  "description": "Domain-agnostic 7-category FTS5 retrieval benchmark dataset (Synapse-Core v2.1.2 Task 1.4).",
+  "corpus": [
+    {
+      "id": "DOC-001",
+      "title": "深圳交付节点规范",
+      "content": "所有发往深圳的整机样本须在出库前完成二次抽检与条款复核。"
+    },
+    {
+      "id": "DOC-002",
+      "title": "交货周期基线说明",
+      "content": "常规订单交货周期为十四个工作日，旺季提前七天锁定排期。"
+    },
+    {
+      "id": "DOC-003",
+      "title": "合同条款审阅要点",
+      "content": "重点核对付款节点、违约条款与售后责任边界。"
+    },
+    {
+      "id": "DOC-004",
+      "title": "冷热备份策略指南",
+      "content": "每周日执行权威目录离线备份，确保异地副本通过校验。"
+    },
+    {
+      "id": "DOC-005",
+      "title": "系统崩溃恢复演练",
+      "content": "断电或强杀重启后按事务日志幂等重放，完成崩溃恢复。"
+    },
+    {
+      "id": "DOC-006",
+      "title": "不可变版本回滚机制",
+      "content": "历史文档禁止覆写，通过追加新节点实现无环版本回滚。"
+    },
+    {
+      "id": "DOC-007",
+      "title": "多空间权限隔离原则",
+      "content": "按调用方身份实施最小权限控制，保证跨舱权限隔离。"
+    },
+    {
+      "id": "DOC-008",
+      "title": "本地缓存失效规则",
+      "content": "派生索引与查询缓存可随时清空重建，不作为权威真相。"
+    },
+    {
+      "id": "DOC-009",
+      "title": "质量检验抽样标准",
+      "content": "每批来料按百分之五执行外观与功能质量检验并留存记录。"
+    },
+    {
+      "id": "DOC-010",
+      "title": "夜间睡眠整理流程",
+      "content": "空闲时段汇总短期草稿，经睡眠整理提炼长期规律候选项。"
+    },
+    {
+      "id": "DOC-011",
+      "title": "完全离线检索架构",
+      "content": "无网环境下依靠本地索引完成毫秒级离线检索与排序。"
+    },
+    {
+      "id": "DOC-012",
+      "title": "定期密钥轮换方案",
+      "content": "备份还原或到达派生上限后执行密钥轮换并降级旧密钥。"
+    },
+    {
+      "id": "DOC-013",
+      "title": "通勤耳机音频降噪评估",
+      "content": "地铁低频噪声场景下开启主动降噪，兼顾通透模式安全。"
+    },
+    {
+      "id": "DOC-014",
+      "title": "季度预算控制模板",
+      "content": "月初设定各项开支预算红线，超支百分之十自动预警。"
+    },
+    {
+      "id": "DOC-015",
+      "title": "项目里程碑复盘清单",
+      "content": "每次发布后组织三十分钟复盘，记录根因与可执行改进项。"
+    },
+    {
+      "id": "DOC-016",
+      "title": "端到端静态加密边界",
+      "content": "敏感条目采用信封加密保护，绝不落盘明文正文或检索词。"
+    },
+    {
+      "id": "DOC-017",
+      "title": "文件完整性哈希校验",
+      "content": "写入临时文件后先做字节长度与摘要校验，再执行原子替换。"
+    },
+    {
+      "id": "DOC-018",
+      "title": "派生索引重建手册",
+      "content": "删除派生目录后可由权威文本与密文信封无损重建索引。"
+    },
+    {
+      "id": "DOC-019",
+      "title": "冲突路由分流规则",
+      "content": "高严谨度空间中默认槽位变更自动路由至人工待审池。"
+    },
+    {
+      "id": "DOC-020",
+      "title": "移动工作站散热模组测试",
+      "content": "满载编译场景下监测散热模组风道噪声与芯片温度曲线。"
+    },
+    {
+      "id": "DOC-021",
+      "title": "显示器色彩硬件校准",
+      "content": "每季度使用校色仪执行一次屏幕校准，保持色准一致。"
+    },
+    {
+      "id": "DOC-022",
+      "title": "历史节点归档策略",
+      "content": "过时草稿与停用规则转入归档状态，保留审计轨迹不删文件。"
+    },
+    {
+      "id": "DOC-023",
+      "title": "数据模型接口契约",
+      "content": "严格区分必填与可选字段，确保跨版本接口契约向后兼容。"
+    },
+    {
+      "id": "DOC-024",
+      "title": "个人行程规划方法",
+      "content": "跨城出行提前确认交通衔接与住宿退改规则，完成行程规划。"
+    },
+    {
+      "id": "DOC-025",
+      "title": "常驻进程内存占用监测",
+      "content": "空载状态控制后台服务内存占用，禁止短命令冷加载大模型。"
+    },
+    {
+      "id": "DOC-026",
+      "title": "笔记本电池续航优化",
+      "content": "外出办公启用低功耗策略，显著延长日常电池续航时间。"
+    },
+    {
+      "id": "DOC-027",
+      "title": "自动化测试矩阵设计",
+      "content": "针对核心边界构建可复现测试矩阵，所有指标留档可审计。"
+    },
+    {
+      "id": "DOC-028",
+      "title": "追加式审计日志规范",
+      "content": "状态变更与反馈事件统一写入只追加审计日志，严禁篡改历史。"
+    },
+    {
+      "id": "DOC-029",
+      "title": "独立阈值参数标定流程",
+      "content": "必须在隔离标定集上完成参数标定，禁止在测试集事后调参。"
+    },
+    {
+      "id": "DOC-030",
+      "title": "办公咖啡豆风味笔记",
+      "content": "中浅烘水洗咖啡呈现柑橘与焦糖尾韵，适合早间提神。"
+    },
+    {
+      "id": "DOC-031",
+      "title": "深圳与上海双仓调度",
+      "content": "华南急单优先从深圳调拨，常规补货由华东枢纽统一发出。"
+    },
+    {
+      "id": "DOC-032",
+      "title": "跨设备冲突审计复盘",
+      "content": "合并分叉事件时不自动选赢家，全部隔离并等待人工裁决。"
+    },
+    {
+      "id": "DOC-033",
+      "title": "便携电源温度散热观察",
+      "content": "快充三十分钟后外壳温升平稳，散热表现符合预期。"
+    },
+    {
+      "id": "DOC-034",
+      "title": "合同交货验收清点表",
+      "content": "收货当日核对箱单数量、外包装状态与随箱质检文件。"
+    },
+    {
+      "id": "DOC-035",
+      "title": "权限审计与密钥备份",
+      "content": "每半年演练一次权限收敛与离线恢复密钥验证流程。"
+    },
+    {
+      "id": "DOC-036",
+      "title": "长期偏好归纳契约",
+      "content": "仅跨多舱印证的抽象原则才允许提名晋升至终身自我层。"
+    },
+    {
+      "id": "DOC-037",
+      "title": "DDP delivery cost checklist",
+      "content": "Include customs clearance and last-mile duties when quoting DDP shipments."
+    },
+    {
+      "id": "DOC-038",
+      "title": "EXW factory pickup rule",
+      "content": "Buyer arranges inland carrier and export formalities under EXW pickup terms."
+    },
+    {
+      "id": "DOC-039",
+      "title": "FOB port handover guide",
+      "content": "Risk transfers to the buyer once cargo clears the vessel rail under FOB terms."
+    },
+    {
+      "id": "DOC-040",
+      "title": "SQLite WAL concurrency notes",
+      "content": "Enable WAL mode with busy_timeout so readers do not block writers."
+    },
+    {
+      "id": "DOC-041",
+      "title": "Kernel ACL enforcement",
+      "content": "Every read and write entrypoint validates caller capabilities via ACL checks."
+    },
+    {
+      "id": "DOC-042",
+      "title": "Canonical ULID identifiers",
+      "content": "Generate 26-character Crockford Base32 ULID strings for sortable primary keys."
+    },
+    {
+      "id": "DOC-043",
+      "title": "Offline ONNX runtime plan",
+      "content": "Run quantized embedding inference locally with ONNX without network calls."
+    },
+    {
+      "id": "DOC-044",
+      "title": "macOS APFS barrier flush",
+      "content": "Invoke F_FULLFSYNC on APFS descriptors and verify directory metadata sync."
+    },
+    {
+      "id": "DOC-045",
+      "title": "POSIX advisory file locks",
+      "content": "Serialize local single-writer mutations using POSIX flock without unlinking."
+    },
+    {
+      "id": "DOC-046",
+      "title": "Append-only JSONL journals",
+      "content": "Persist every state event as one UTF-8 JSONL line terminated by a newline."
+    },
+    {
+      "id": "DOC-047",
+      "title": "Per-record HKDF key derivation",
+      "content": "Derive unique single-use record keys with HKDF and 256-bit random salt."
+    },
+    {
+      "id": "DOC-048",
+      "title": "SHA256 integrity reconciliation",
+      "content": "Compare on-disk SHA256 digests against sync_manifest to catch external edits."
+    },
+    {
+      "id": "DOC-049",
+      "title": "SQLite derived schema guide",
+      "content": "Keep SQLite strictly disposable so rebuilding reproduces identical projections."
+    },
+    {
+      "id": "DOC-050",
+      "title": "Pydantic frozen model audit",
+      "content": "Use Pydantic v2 strict validators and immutable containers on all contracts."
+    },
+    {
+      "id": "DOC-051",
+      "title": "Local Docker container notes",
+      "content": "Pin base image digests and mount volumes read-only inside Docker sandboxes."
+    },
+    {
+      "id": "DOC-052",
+      "title": "OAuth token rotation policy",
+      "content": "Store short-lived OAuth refresh credentials securely and revoke unused scopes."
+    },
+    {
+      "id": "DOC-053",
+      "title": "Markdown frontmatter format",
+      "content": "Store structured metadata in YAML frontmatter above the Markdown body."
+    },
+    {
+      "id": "DOC-054",
+      "title": "macOS Keychain master KEK",
+      "content": "Protect the local wrapping key in macOS Keychain alongside an offline recovery key."
+    },
+    {
+      "id": "DOC-055",
+      "title": "EXW vs DDP summary table",
+      "content": "Compare insurance, tariff ownership, and transit risk across EXW and DDP."
+    },
+    {
+      "id": "DOC-056",
+      "title": "SQLite FTS5 ranking contract",
+      "content": "Transform negative bm25 values with a fixed monotonic formula before Top-5."
+    },
+    {
+      "id": "DOC-057",
+      "title": "紧固件规格 M3_H_10",
+      "content": "高强度内六角螺栓型号 M3_H_10 仅用于主梁承重接头。"
+    },
+    {
+      "id": "DOC-058",
+      "title": "紧固件规格 M3-10",
+      "content": "标准平头机丝型号 M3-10 用于侧盖板固定，切勿与带下划线型号混淆。"
+    },
+    {
+      "id": "DOC-059",
+      "title": "传动套件 2*12S",
+      "content": "双盘十二速传动方案标配 2*12S 变速系统，齿比覆盖爬坡与平路。"
+    },
+    {
+      "id": "DOC-060",
+      "title": "传动套件 2x12S 实测记录",
+      "content": "路试车辆装配 2x12S 电子变速套件，换挡响应稳定。"
+    },
+    {
+      "id": "DOC-061",
+      "title": "传动套件 2×12S 备件清单",
+      "content": "仓库常备 2×12S 链条与飞轮耗材，支持快速维保。"
+    },
+    {
+      "id": "DOC-062",
+      "title": "旧款传动 2*11S 兼容说明",
+      "content": "老款车架仅支持 2*11S 机械套件，飞轮塔基宽度不同。"
+    },
+    {
+      "id": "DOC-063",
+      "title": "单盘传动 1*12S 越野方案",
+      "content": "碎石路段优先选用 1*12S 单盘系统减少掉链风险。"
+    },
+    {
+      "id": "DOC-064",
+      "title": "便携录音笔 X7 参数",
+      "content": "外采主力设备 X7 支持双轨三十二位浮点内录与长续航。"
+    },
+    {
+      "id": "DOC-065",
+      "title": "机架混音器 X70 规格",
+      "content": "演播室固定机柜安装 X70 多通道数字调音台。"
+    },
+    {
+      "id": "DOC-066",
+      "title": "控制器固件 v2.1 发布说明",
+      "content": "基础固件 v2.1 修复休眠唤醒偶发掉线问题。"
+    },
+    {
+      "id": "DOC-067",
+      "title": "控制器固件 v2.10 变更记录",
+      "content": "第十次次版本 v2.10 新增双通道诊断遥测与低功耗模式。"
+    },
+    {
+      "id": "DOC-068",
+      "title": "协议规范 v2.1.2 冻结版",
+      "content": "数据结构契约 v2.1.2 锁定最小暴露白名单与事件分叉规则。"
+    },
+    {
+      "id": "DOC-069",
+      "title": "整机型号 T3-Pro 配置表",
+      "content": "标准版 T3-Pro 配备轻量铝合金结构与模块化快拆支架。"
+    },
+    {
+      "id": "DOC-070",
+      "title": "旗舰型号 T3-Pro-Max 配置表",
+      "content": "高配版 T3-Pro-Max 升级碳纤维机身与大容量电池仓。"
+    },
+    {
+      "id": "DOC-071",
+      "title": "入门型号 T3-Pro-Lite 配置表",
+      "content": "精简版 T3-Pro-Lite 面向日常代步并减轻整机重量。"
+    },
+    {
+      "id": "DOC-072",
+      "title": "外胎规格 700*30C 胎压建议",
+      "content": "铺装路面使用 700*30C 真空外胎推荐胎压六十五 PSI。"
+    },
+    {
+      "id": "DOC-073",
+      "title": "外胎规格 700*32C 舒适配置",
+      "content": "长距离骑行换装 700*32C 宽胎提升减震舒适度。"
+    },
+    {
+      "id": "DOC-074",
+      "title": "竞赛外胎 700x28C 评测",
+      "content": "轻量化 700x28C 竞赛外胎滚阻更低但对路况更敏感。"
+    },
+    {
+      "id": "DOC-075",
+      "title": "后花鼓桶轴 12/142 标准",
+      "content": "公路碟刹后叉开档采用 12/142 桶轴规格。"
+    },
+    {
+      "id": "DOC-076",
+      "title": "山地花鼓桶轴 12/148 标准",
+      "content": "越野后叉升级 12/148 加宽开档以增强轮组侧向刚性。"
+    },
+    {
+      "id": "DOC-077",
+      "title": "前叉桶轴 15/100 兼容件",
+      "content": "旧款前叉保留 15/100 桶轴规格，更换花鼓需核对端盖。"
+    },
+    {
+      "id": "DOC-078",
+      "title": "前叉桶轴 15/110 加强规格",
+      "content": "新款避震前叉统一采用 15/110 桶轴开档。"
+    },
+    {
+      "id": "DOC-079",
+      "title": "供电接口 USB-C 通用规范",
+      "content": "便携外设统一改用 USB-C 接口支持正反盲插。"
+    },
+    {
+      "id": "DOC-080",
+      "title": "高速线缆 USB-C-3.2 标称速率",
+      "content": "外置固态硬盘须搭配 USB-C-3.2 认证线缆以跑满带宽。"
+    },
+    {
+      "id": "DOC-081",
+      "title": "算力卡 A100-80G 显存规划",
+      "content": "长上下文批量训练节点优先分配 A100-80G 计算卡。"
+    },
+    {
+      "id": "DOC-082",
+      "title": "算力卡 A100-40G 推理节点",
+      "content": "常规中等模型推理任务部署在 A100-40G 集群即可满足吞吐。"
+    },
+    {
+      "id": "DOC-083",
+      "title": "工作站显卡 RTX-4090 功耗记录",
+      "content": "双卡 RTX-4090 渲染机箱需配置千瓦以上白金电源。"
+    },
+    {
+      "id": "DOC-084",
+      "title": "定制显卡 RTX-4090D 实测数据",
+      "content": "合规版 RTX-4090D 满载功耗略低，适合紧凑型桌面机箱。"
+    },
+    {
+      "id": "DOC-085",
+      "title": "开发主机 M4-Max 统一内存",
+      "content": "本地运行多容器与向量评测首选 M4-Max 顶配统一内存。"
+    },
+    {
+      "id": "DOC-086",
+      "title": "轻薄主机 M4-Pro 续航表现",
+      "content": "日常代码编辑与文档处理使用 M4-Pro 兼顾静谧与续航。"
+    },
+    {
+      "id": "DOC-087",
+      "title": "体系认证 ISO-9001 基础条目",
+      "content": "供应商准入需提供有效 ISO-9001 质量管理体系证书。"
+    },
+    {
+      "id": "DOC-088",
+      "title": "体系改版 ISO-9001-2015 风险条款",
+      "content": "审核重点对照 ISO-9001-2015 强化过程风险思维检查。"
+    },
+    {
+      "id": "DOC-089",
+      "title": "模块编号 K-12 接线图",
+      "content": "温控继电器 K-12 负责低温保护回路切断。"
+    },
+    {
+      "id": "DOC-090",
+      "title": "配电柜编号 K-120 负载表",
+      "content": "主回路配电单元 K-120 监控三相总电流。"
+    },
+    {
+      "id": "DOC-091",
+      "title": "互联模组 H100-SXM 带宽测试",
+      "content": "多卡高速互联环境部署 H100-SXM 发挥全速集合通信。"
+    },
+    {
+      "id": "DOC-092",
+      "title": "通用插槽 H100-PCIe 兼容清单",
+      "content": "标准服务器机架可直接插入 H100-PCIe 加速卡。"
+    },
+    {
+      "id": "DOC-093",
+      "title": "长螺杆规格 M3-100 备料",
+      "content": "加长通丝螺杆 M3-100 用于双层机架贯通固定。"
+    },
+    {
+      "id": "DOC-094",
+      "title": "端子排 B2-10 说明书",
+      "content": "低压信号端子排 B2-10 支持导轨卡扣安装。"
+    },
+    {
+      "id": "DOC-095",
+      "title": "线束号 B2_10 标识卡",
+      "content": "屏蔽控制线束 B2_10 带有下划线编号以区别端子排。"
+    },
+    {
+      "id": "DOC-096",
+      "title": "测试机 S24 兼容性记录",
+      "content": "标准屏设备 S24 验证移动端页面紧凑布局。"
+    },
+    {
+      "id": "DOC-097",
+      "title": "大屏机 S24-Ultra 触控测试",
+      "content": "旗舰大屏设备 S24-Ultra 额外测试手写笔事件输入。"
+    },
+    {
+      "id": "DOC-098",
+      "title": "牙距规 P1.5 检测工具",
+      "content": "粗牙螺纹检测使用 P1.5 标准通止规。"
+    },
+    {
+      "id": "DOC-099",
+      "title": "精加工代号 P1.50 公差表",
+      "content": "精密轴套 P1.50 标注两位小数公差等级。"
+    },
+    {
+      "id": "DOC-100",
+      "title": "气动接头 C4/8 参数",
+      "content": "小型气路转接头 C4/8 适配四毫米与八毫米气管。"
+    },
+    {
+      "id": "DOC-101",
+      "title": "高压歧管 C4/80 检定",
+      "content": "工业高压歧管 C4/80 额定耐压八十巴。"
+    },
+    {
+      "id": "DOC-102",
+      "title": "散落文本碎片对照一",
+      "content": "清单里分别提到旧代号 T3 以及独立英文词 Pro，并非连字符组合型号。"
+    },
+    {
+      "id": "DOC-103",
+      "title": "孤立数字样本记录",
+      "content": "本批次共清点 120 件耗材，单价 3.50 元，日期 2026-12-11。"
+    },
+    {
+      "id": "DOC-104",
+      "title": "散落文本碎片对照二",
+      "content": "文档前部写到版本 v2，后段另起一句提到数字 10，不含版本号连写。"
+    },
+    {
+      "id": "DOC-105",
+      "title": "无空格混排条款一",
+      "content": "北美整柜合同默认采用DDP条款并由承运方清关。"
+    },
+    {
+      "id": "DOC-106",
+      "title": "无空格混排车型二",
+      "content": "主力车型T3-Pro配置2*12S套件出厂即完成调校。"
+    },
+    {
+      "id": "DOC-107",
+      "title": "无空格混排轮组三",
+      "content": "新款公路车架兼容700x30C轮组与碟刹夹器。"
+    },
+    {
+      "id": "DOC-108",
+      "title": "无空格混排工厂交货四",
+      "content": "散件急单支持EXW交付由客户指定货代提货。"
+    },
+    {
+      "id": "DOC-109",
+      "title": "无空格混排数据库五",
+      "content": "派生索引库默认启用WAL模式提升并发读取吞吐。"
+    },
+    {
+      "id": "DOC-110",
+      "title": "无空格混排密钥六",
+      "content": "每条绝密记录使用HKDF派生一次性对称密钥。"
+    },
+    {
+      "id": "DOC-111",
+      "title": "无空格混排固件七",
+      "content": "现场巡检完成后统一升级v2.1固件并核验状态灯。"
+    },
+    {
+      "id": "DOC-112",
+      "title": "无空格混排供电八",
+      "content": "所有便携采集盒均适配USB-C接口并支持快充协议。"
+    },
+    {
+      "id": "DOC-113",
+      "title": "无空格混排算力九",
+      "content": "离线评测服务器配备A100-80G显存用于大规模批测。"
+    },
+    {
+      "id": "DOC-114",
+      "title": "无空格混排安全十",
+      "content": "跨进程访问必须开启ACL鉴权拦截越权读取。"
+    },
+    {
+      "id": "DOC-115",
+      "title": "无空格混排存储十一",
+      "content": "本机系统盘采用APFS文件系统并实测刷盘延迟。"
+    },
+    {
+      "id": "DOC-116",
+      "title": "无空格混排完整性十二",
+      "content": "每次恢复前逐档校验SHA256摘要防止静默损坏。"
+    },
+    {
+      "id": "DOC-117",
+      "title": "无空格混排桶轴十三",
+      "content": "碟刹后叉统一配置12/142桶轴减少装配差异。"
+    },
+    {
+      "id": "DOC-118",
+      "title": "无空格混排主机十四",
+      "content": "主力开发机搭载M4-Max芯片满足本地多任务编译。"
+    },
+    {
+      "id": "DOC-119",
+      "title": "无空格混排认证十五",
+      "content": "核心制造环节全面符合ISO-9001标准并接受年审。"
+    },
+    {
+      "id": "DOC-120",
+      "title": "无空格混排索引十六",
+      "content": "零大模型底座基于SQLite索引实现纯本地检索。"
+    },
+    {
+      "id": "DOC-121",
+      "title": "无空格混排日志十七",
+      "content": "所有状态迁移事件支持JSONL审计与确定性重放。"
+    },
+    {
+      "id": "DOC-122",
+      "title": "无空格混排套件十八",
+      "content": "爬坡专用车配置2*12S套件以兼顾齿比密度。"
+    },
+    {
+      "id": "DOC-123",
+      "title": "南方备件仓设于深圳",
+      "content": "交货单据须由质检主管签字归档。"
+    },
+    {
+      "id": "DOC-124",
+      "title": "硬件售后说明",
+      "content": "基础整机提供常规保修。\n三年规划预算将在下月评审。"
+    },
+    {
+      "id": "DOC-125",
+      "title": "旧版文档清理",
+      "content": "历史草稿统一归档。标准模板存放于公共目录。"
+    },
+    {
+      "id": "DOC-126",
+      "title": "值班排班记录",
+      "content": "白班负责外勤，夜间巡检由自动化脚本接管。"
+    },
+    {
+      "id": "DOC-127",
+      "title": "数据中心迁移",
+      "content": "主库已完成备份；加密模块将在下阶段上线。"
+    },
+    {
+      "id": "DOC-128",
+      "title": "研发周会纪要",
+      "content": "接口性能达到预期！验证环境明日切换新版本。"
+    },
+    {
+      "id": "DOC-129",
+      "title": "旅行清单整理",
+      "content": "先确认往返机票？酒店预订等行程落地再定。"
+    },
+    {
+      "id": "DOC-130",
+      "title": "摄影器材收纳",
+      "content": "机身放入防潮箱。\n镜头滤镜单独装袋存放。"
+    },
+    {
+      "id": "DOC-131",
+      "title": "音频剪辑笔记",
+      "content": "前期录制注意底噪。\n处理流程优先切除低频隆隆声。"
+    },
+    {
+      "id": "DOC-132",
+      "title": "系统升级提醒",
+      "content": "本地环境先做快照。\n回滚脚本放在运维目录。"
+    },
+    {
+      "id": "DOC-133",
+      "title": "财务审批备忘",
+      "content": "差旅报销核对发票。\n预算余额每月五号更新。"
+    },
+    {
+      "id": "DOC-134",
+      "title": "前端样式调整位于页眉",
+      "content": "弹窗阴影层级统一收口到设计变量。"
+    },
+    {
+      "id": "DOC-135",
+      "title": "固件烧录步骤",
+      "content": "连接串口核对电压，重启后查看引导日志。"
+    },
+    {
+      "id": "DOC-136",
+      "title": "库存盘点备忘",
+      "content": "成品移至冷库。\n发货标签重新打印粘贴。"
+    },
+    {
+      "id": "DOC-137",
+      "title": "知识库命名习惯",
+      "content": "长期原则写入核心。\n自我复盘每月末执行一次。"
+    },
+    {
+      "id": "DOC-138",
+      "title": "接口超时排查",
+      "content": "客户端触发重试。\n队列积压原因另行分析。"
+    },
+    {
+      "id": "DOC-139",
+      "title": "实验记录说明",
+      "content": "样本先做清洗；标注规则由两位评审共同核对。"
+    },
+    {
+      "id": "DOC-140",
+      "title": "桌面显示布局采用双屏",
+      "content": "校准文件保存在系统色彩配置目录。"
+    }
+  ],
+  "q_pos": [
+    {
+      "id": "QP-001",
+      "category": "zh_2char",
+      "query": "深圳",
+      "relevant_ids": [
+        "DOC-001",
+        "DOC-031",
+        "DOC-123"
+      ]
+    },
+    {
+      "id": "QP-002",
+      "category": "zh_2char",
+      "query": "条款",
+      "relevant_ids": [
+        "DOC-001",
+        "DOC-003",
+        "DOC-088",
+        "DOC-105"
+      ]
+    },
+    {
+      "id": "QP-003",
+      "category": "zh_2char",
+      "query": "交货",
+      "relevant_ids": [
+        "DOC-002",
+        "DOC-034",
+        "DOC-108",
+        "DOC-123"
+      ]
+    },
+    {
+      "id": "QP-004",
+      "category": "zh_2char",
+      "query": "备份",
+      "relevant_ids": [
+        "DOC-004",
+        "DOC-012",
+        "DOC-035",
+        "DOC-127"
+      ]
+    },
+    {
+      "id": "QP-005",
+      "category": "zh_2char",
+      "query": "权限",
+      "relevant_ids": [
+        "DOC-007",
+        "DOC-035"
+      ]
+    },
+    {
+      "id": "QP-006",
+      "category": "zh_2char",
+      "query": "缓存",
+      "relevant_ids": [
+        "DOC-008"
+      ]
+    },
+    {
+      "id": "QP-007",
+      "category": "zh_2char",
+      "query": "咖啡",
+      "relevant_ids": [
+        "DOC-030"
+      ]
+    },
+    {
+      "id": "QP-008",
+      "category": "zh_2char",
+      "query": "降噪",
+      "relevant_ids": [
+        "DOC-013"
+      ]
+    },
+    {
+      "id": "QP-009",
+      "category": "zh_2char",
+      "query": "预算",
+      "relevant_ids": [
+        "DOC-014",
+        "DOC-124",
+        "DOC-133"
+      ]
+    },
+    {
+      "id": "QP-010",
+      "category": "zh_2char",
+      "query": "复盘",
+      "relevant_ids": [
+        "DOC-015",
+        "DOC-032",
+        "DOC-137"
+      ]
+    },
+    {
+      "id": "QP-011",
+      "category": "zh_2char",
+      "query": "加密",
+      "relevant_ids": [
+        "DOC-016",
+        "DOC-127"
+      ]
+    },
+    {
+      "id": "QP-012",
+      "category": "zh_2char",
+      "query": "校验",
+      "relevant_ids": [
+        "DOC-004",
+        "DOC-017",
+        "DOC-116"
+      ]
+    },
+    {
+      "id": "QP-013",
+      "category": "zh_2char",
+      "query": "索引",
+      "relevant_ids": [
+        "DOC-008",
+        "DOC-011",
+        "DOC-018",
+        "DOC-109",
+        "DOC-120"
+      ]
+    },
+    {
+      "id": "QP-014",
+      "category": "zh_2char",
+      "query": "路由",
+      "relevant_ids": [
+        "DOC-019"
+      ]
+    },
+    {
+      "id": "QP-015",
+      "category": "zh_2char",
+      "query": "散热",
+      "relevant_ids": [
+        "DOC-020",
+        "DOC-033"
+      ]
+    },
+    {
+      "id": "QP-016",
+      "category": "zh_2char",
+      "query": "校准",
+      "relevant_ids": [
+        "DOC-021",
+        "DOC-140"
+      ]
+    },
+    {
+      "id": "QP-017",
+      "category": "zh_2char",
+      "query": "归档",
+      "relevant_ids": [
+        "DOC-022",
+        "DOC-123",
+        "DOC-125"
+      ]
+    },
+    {
+      "id": "QP-018",
+      "category": "zh_2char",
+      "query": "契约",
+      "relevant_ids": [
+        "DOC-023",
+        "DOC-036",
+        "DOC-068"
+      ]
+    },
+    {
+      "id": "QP-019",
+      "category": "zh_3plus",
+      "query": "备份策略",
+      "relevant_ids": [
+        "DOC-004"
+      ]
+    },
+    {
+      "id": "QP-020",
+      "category": "zh_3plus",
+      "query": "崩溃恢复",
+      "relevant_ids": [
+        "DOC-005"
+      ]
+    },
+    {
+      "id": "QP-021",
+      "category": "zh_3plus",
+      "query": "版本回滚",
+      "relevant_ids": [
+        "DOC-006"
+      ]
+    },
+    {
+      "id": "QP-022",
+      "category": "zh_3plus",
+      "query": "权限隔离",
+      "relevant_ids": [
+        "DOC-007"
+      ]
+    },
+    {
+      "id": "QP-023",
+      "category": "zh_3plus",
+      "query": "交货周期",
+      "relevant_ids": [
+        "DOC-002"
+      ]
+    },
+    {
+      "id": "QP-024",
+      "category": "zh_3plus",
+      "query": "质量检验",
+      "relevant_ids": [
+        "DOC-009"
+      ]
+    },
+    {
+      "id": "QP-025",
+      "category": "zh_3plus",
+      "query": "睡眠整理",
+      "relevant_ids": [
+        "DOC-010"
+      ]
+    },
+    {
+      "id": "QP-026",
+      "category": "zh_3plus",
+      "query": "离线检索",
+      "relevant_ids": [
+        "DOC-011"
+      ]
+    },
+    {
+      "id": "QP-027",
+      "category": "zh_3plus",
+      "query": "密钥轮换",
+      "relevant_ids": [
+        "DOC-012"
+      ]
+    },
+    {
+      "id": "QP-028",
+      "category": "zh_3plus",
+      "query": "音频降噪",
+      "relevant_ids": [
+        "DOC-013"
+      ]
+    },
+    {
+      "id": "QP-029",
+      "category": "zh_3plus",
+      "query": "行程规划",
+      "relevant_ids": [
+        "DOC-024"
+      ]
+    },
+    {
+      "id": "QP-030",
+      "category": "zh_3plus",
+      "query": "内存占用",
+      "relevant_ids": [
+        "DOC-025"
+      ]
+    },
+    {
+      "id": "QP-031",
+      "category": "zh_3plus",
+      "query": "电池续航",
+      "relevant_ids": [
+        "DOC-026"
+      ]
+    },
+    {
+      "id": "QP-032",
+      "category": "zh_3plus",
+      "query": "散热模组",
+      "relevant_ids": [
+        "DOC-020"
+      ]
+    },
+    {
+      "id": "QP-033",
+      "category": "zh_3plus",
+      "query": "接口契约",
+      "relevant_ids": [
+        "DOC-023"
+      ]
+    },
+    {
+      "id": "QP-034",
+      "category": "zh_3plus",
+      "query": "测试矩阵",
+      "relevant_ids": [
+        "DOC-027"
+      ]
+    },
+    {
+      "id": "QP-035",
+      "category": "zh_3plus",
+      "query": "审计日志",
+      "relevant_ids": [
+        "DOC-028"
+      ]
+    },
+    {
+      "id": "QP-036",
+      "category": "zh_3plus",
+      "query": "参数标定",
+      "relevant_ids": [
+        "DOC-029"
+      ]
+    },
+    {
+      "id": "QP-037",
+      "category": "en_short",
+      "query": "DDP",
+      "relevant_ids": [
+        "DOC-037",
+        "DOC-055",
+        "DOC-105"
+      ]
+    },
+    {
+      "id": "QP-038",
+      "category": "en_short",
+      "query": "EXW",
+      "relevant_ids": [
+        "DOC-038",
+        "DOC-055",
+        "DOC-108"
+      ]
+    },
+    {
+      "id": "QP-039",
+      "category": "en_short",
+      "query": "FOB",
+      "relevant_ids": [
+        "DOC-039"
+      ]
+    },
+    {
+      "id": "QP-040",
+      "category": "en_short",
+      "query": "WAL",
+      "relevant_ids": [
+        "DOC-040",
+        "DOC-109"
+      ]
+    },
+    {
+      "id": "QP-041",
+      "category": "en_short",
+      "query": "ACL",
+      "relevant_ids": [
+        "DOC-041",
+        "DOC-114"
+      ]
+    },
+    {
+      "id": "QP-042",
+      "category": "en_short",
+      "query": "ULID",
+      "relevant_ids": [
+        "DOC-042"
+      ]
+    },
+    {
+      "id": "QP-043",
+      "category": "en_short",
+      "query": "ONNX",
+      "relevant_ids": [
+        "DOC-043"
+      ]
+    },
+    {
+      "id": "QP-044",
+      "category": "en_short",
+      "query": "APFS",
+      "relevant_ids": [
+        "DOC-044",
+        "DOC-115"
+      ]
+    },
+    {
+      "id": "QP-045",
+      "category": "en_short",
+      "query": "POSIX",
+      "relevant_ids": [
+        "DOC-045"
+      ]
+    },
+    {
+      "id": "QP-046",
+      "category": "en_short",
+      "query": "JSONL",
+      "relevant_ids": [
+        "DOC-046",
+        "DOC-121"
+      ]
+    },
+    {
+      "id": "QP-047",
+      "category": "en_short",
+      "query": "HKDF",
+      "relevant_ids": [
+        "DOC-047",
+        "DOC-110"
+      ]
+    },
+    {
+      "id": "QP-048",
+      "category": "en_short",
+      "query": "SHA256",
+      "relevant_ids": [
+        "DOC-048",
+        "DOC-116"
+      ]
+    },
+    {
+      "id": "QP-049",
+      "category": "en_short",
+      "query": "SQLite",
+      "relevant_ids": [
+        "DOC-040",
+        "DOC-049",
+        "DOC-056",
+        "DOC-120"
+      ]
+    },
+    {
+      "id": "QP-050",
+      "category": "en_short",
+      "query": "Pydantic",
+      "relevant_ids": [
+        "DOC-050"
+      ]
+    },
+    {
+      "id": "QP-051",
+      "category": "en_short",
+      "query": "Docker",
+      "relevant_ids": [
+        "DOC-051"
+      ]
+    },
+    {
+      "id": "QP-052",
+      "category": "en_short",
+      "query": "OAuth",
+      "relevant_ids": [
+        "DOC-052"
+      ]
+    },
+    {
+      "id": "QP-053",
+      "category": "en_short",
+      "query": "Markdown",
+      "relevant_ids": [
+        "DOC-053"
+      ]
+    },
+    {
+      "id": "QP-054",
+      "category": "en_short",
+      "query": "Keychain",
+      "relevant_ids": [
+        "DOC-054"
+      ]
+    },
+    {
+      "id": "QP-055",
+      "category": "model_exact",
+      "query": "M3_H_10",
+      "relevant_ids": [
+        "DOC-057"
+      ]
+    },
+    {
+      "id": "QP-056",
+      "category": "model_exact",
+      "query": "M3-10",
+      "relevant_ids": [
+        "DOC-058"
+      ]
+    },
+    {
+      "id": "QP-057",
+      "category": "model_exact",
+      "query": "2x12S",
+      "relevant_ids": [
+        "DOC-059",
+        "DOC-060",
+        "DOC-061",
+        "DOC-106",
+        "DOC-122"
+      ]
+    },
+    {
+      "id": "QP-058",
+      "category": "model_exact",
+      "query": "2*12S",
+      "relevant_ids": [
+        "DOC-059",
+        "DOC-060",
+        "DOC-061",
+        "DOC-106",
+        "DOC-122"
+      ]
+    },
+    {
+      "id": "QP-059",
+      "category": "model_exact",
+      "query": "2×12S",
+      "relevant_ids": [
+        "DOC-059",
+        "DOC-060",
+        "DOC-061",
+        "DOC-106",
+        "DOC-122"
+      ]
+    },
+    {
+      "id": "QP-060",
+      "category": "model_exact",
+      "query": "700x30C",
+      "relevant_ids": [
+        "DOC-072",
+        "DOC-107"
+      ]
+    },
+    {
+      "id": "QP-061",
+      "category": "model_exact",
+      "query": "X7",
+      "relevant_ids": [
+        "DOC-064"
+      ]
+    },
+    {
+      "id": "QP-062",
+      "category": "model_exact",
+      "query": "v2.1",
+      "relevant_ids": [
+        "DOC-066",
+        "DOC-111"
+      ]
+    },
+    {
+      "id": "QP-063",
+      "category": "model_exact",
+      "query": "v2.10",
+      "relevant_ids": [
+        "DOC-067"
+      ]
+    },
+    {
+      "id": "QP-064",
+      "category": "model_exact",
+      "query": "T3-Pro",
+      "relevant_ids": [
+        "DOC-069",
+        "DOC-106"
+      ]
+    },
+    {
+      "id": "QP-065",
+      "category": "model_exact",
+      "query": "T3-Pro-Max",
+      "relevant_ids": [
+        "DOC-070"
+      ]
+    },
+    {
+      "id": "QP-066",
+      "category": "model_exact",
+      "query": "12/142",
+      "relevant_ids": [
+        "DOC-075",
+        "DOC-117"
+      ]
+    },
+    {
+      "id": "QP-067",
+      "category": "model_exact",
+      "query": "15/100",
+      "relevant_ids": [
+        "DOC-077"
+      ]
+    },
+    {
+      "id": "QP-068",
+      "category": "model_exact",
+      "query": "USB-C",
+      "relevant_ids": [
+        "DOC-079",
+        "DOC-112"
+      ]
+    },
+    {
+      "id": "QP-069",
+      "category": "model_exact",
+      "query": "A100-80G",
+      "relevant_ids": [
+        "DOC-081",
+        "DOC-113"
+      ]
+    },
+    {
+      "id": "QP-070",
+      "category": "model_exact",
+      "query": "RTX-4090",
+      "relevant_ids": [
+        "DOC-083"
+      ]
+    },
+    {
+      "id": "QP-071",
+      "category": "model_exact",
+      "query": "M4-Max",
+      "relevant_ids": [
+        "DOC-085",
+        "DOC-118"
+      ]
+    },
+    {
+      "id": "QP-072",
+      "category": "model_exact",
+      "query": "ISO-9001",
+      "relevant_ids": [
+        "DOC-087",
+        "DOC-119"
+      ]
+    },
+    {
+      "id": "QP-073",
+      "category": "model_exact",
+      "query": "K-12",
+      "relevant_ids": [
+        "DOC-089"
+      ]
+    },
+    {
+      "id": "QP-074",
+      "category": "model_exact",
+      "query": "H100-SXM",
+      "relevant_ids": [
+        "DOC-091"
+      ]
+    },
+    {
+      "id": "QP-075",
+      "category": "zh_en_mixed",
+      "query": "采用DDP条款",
+      "relevant_ids": [
+        "DOC-105"
+      ]
+    },
+    {
+      "id": "QP-076",
+      "category": "zh_en_mixed",
+      "query": "车型T3-Pro配置",
+      "relevant_ids": [
+        "DOC-106"
+      ]
+    },
+    {
+      "id": "QP-077",
+      "category": "zh_en_mixed",
+      "query": "配置2*12S套件",
+      "relevant_ids": [
+        "DOC-106",
+        "DOC-122"
+      ]
+    },
+    {
+      "id": "QP-078",
+      "category": "zh_en_mixed",
+      "query": "兼容700x30C轮组",
+      "relevant_ids": [
+        "DOC-107"
+      ]
+    },
+    {
+      "id": "QP-079",
+      "category": "zh_en_mixed",
+      "query": "支持EXW交付",
+      "relevant_ids": [
+        "DOC-108"
+      ]
+    },
+    {
+      "id": "QP-080",
+      "category": "zh_en_mixed",
+      "query": "启用WAL模式",
+      "relevant_ids": [
+        "DOC-109"
+      ]
+    },
+    {
+      "id": "QP-081",
+      "category": "zh_en_mixed",
+      "query": "使用HKDF派生",
+      "relevant_ids": [
+        "DOC-110"
+      ]
+    },
+    {
+      "id": "QP-082",
+      "category": "zh_en_mixed",
+      "query": "升级v2.1固件",
+      "relevant_ids": [
+        "DOC-111"
+      ]
+    },
+    {
+      "id": "QP-083",
+      "category": "zh_en_mixed",
+      "query": "适配USB-C接口",
+      "relevant_ids": [
+        "DOC-112"
+      ]
+    },
+    {
+      "id": "QP-084",
+      "category": "zh_en_mixed",
+      "query": "配备A100-80G显存",
+      "relevant_ids": [
+        "DOC-113"
+      ]
+    },
+    {
+      "id": "QP-085",
+      "category": "zh_en_mixed",
+      "query": "开启ACL鉴权",
+      "relevant_ids": [
+        "DOC-114"
+      ]
+    },
+    {
+      "id": "QP-086",
+      "category": "zh_en_mixed",
+      "query": "采用APFS文件系统",
+      "relevant_ids": [
+        "DOC-115"
+      ]
+    },
+    {
+      "id": "QP-087",
+      "category": "zh_en_mixed",
+      "query": "校验SHA256摘要",
+      "relevant_ids": [
+        "DOC-116"
+      ]
+    },
+    {
+      "id": "QP-088",
+      "category": "zh_en_mixed",
+      "query": "配置12/142桶轴",
+      "relevant_ids": [
+        "DOC-117"
+      ]
+    },
+    {
+      "id": "QP-089",
+      "category": "zh_en_mixed",
+      "query": "搭载M4-Max芯片",
+      "relevant_ids": [
+        "DOC-118"
+      ]
+    },
+    {
+      "id": "QP-090",
+      "category": "zh_en_mixed",
+      "query": "符合ISO-9001标准",
+      "relevant_ids": [
+        "DOC-119"
+      ]
+    },
+    {
+      "id": "QP-091",
+      "category": "zh_en_mixed",
+      "query": "基于SQLite索引",
+      "relevant_ids": [
+        "DOC-120"
+      ]
+    },
+    {
+      "id": "QP-092",
+      "category": "zh_en_mixed",
+      "query": "支持JSONL审计",
+      "relevant_ids": [
+        "DOC-121"
+      ]
+    },
+    {
+      "id": "QP-093",
+      "category": "multi_term_pos",
+      "query": "深圳 条款",
+      "relevant_ids": [
+        "DOC-001"
+      ]
+    },
+    {
+      "id": "QP-094",
+      "category": "multi_term_pos",
+      "query": "T3-Pro 2x12S",
+      "relevant_ids": [
+        "DOC-106"
+      ]
+    },
+    {
+      "id": "QP-095",
+      "category": "multi_term_pos",
+      "query": "SQLite WAL",
+      "relevant_ids": [
+        "DOC-040"
+      ]
+    },
+    {
+      "id": "QP-096",
+      "category": "multi_term_pos",
+      "query": "EXW DDP",
+      "relevant_ids": [
+        "DOC-055"
+      ]
+    },
+    {
+      "id": "QP-097",
+      "category": "multi_term_pos",
+      "query": "权限 密钥",
+      "relevant_ids": [
+        "DOC-035"
+      ]
+    },
+    {
+      "id": "QP-098",
+      "category": "multi_term_pos",
+      "query": "离线 备份",
+      "relevant_ids": [
+        "DOC-004",
+        "DOC-035"
+      ]
+    },
+    {
+      "id": "QP-099",
+      "category": "multi_term_pos",
+      "query": "M3_H_10 螺栓",
+      "relevant_ids": [
+        "DOC-057"
+      ]
+    },
+    {
+      "id": "QP-100",
+      "category": "multi_term_pos",
+      "query": "700*30C 胎压",
+      "relevant_ids": [
+        "DOC-072"
+      ]
+    },
+    {
+      "id": "QP-101",
+      "category": "multi_term_pos",
+      "query": "12/142 碟刹",
+      "relevant_ids": [
+        "DOC-075",
+        "DOC-117"
+      ]
+    },
+    {
+      "id": "QP-102",
+      "category": "multi_term_pos",
+      "query": "A100-80G 训练",
+      "relevant_ids": [
+        "DOC-081"
+      ]
+    },
+    {
+      "id": "QP-103",
+      "category": "multi_term_pos",
+      "query": "M4-Max 内存",
+      "relevant_ids": [
+        "DOC-085"
+      ]
+    },
+    {
+      "id": "QP-104",
+      "category": "multi_term_pos",
+      "query": "HKDF 密钥",
+      "relevant_ids": [
+        "DOC-110"
+      ]
+    },
+    {
+      "id": "QP-105",
+      "category": "multi_term_pos",
+      "query": "APFS 延迟",
+      "relevant_ids": [
+        "DOC-115"
+      ]
+    },
+    {
+      "id": "QP-106",
+      "category": "multi_term_pos",
+      "query": "v2.1 休眠",
+      "relevant_ids": [
+        "DOC-066"
+      ]
+    },
+    {
+      "id": "QP-107",
+      "category": "multi_term_pos",
+      "query": "X7 内录",
+      "relevant_ids": [
+        "DOC-064"
+      ]
+    },
+    {
+      "id": "QP-108",
+      "category": "multi_term_pos",
+      "query": "S24 布局",
+      "relevant_ids": [
+        "DOC-096"
+      ]
+    },
+    {
+      "id": "QP-109",
+      "category": "multi_term_pos",
+      "query": "P1.5 螺纹",
+      "relevant_ids": [
+        "DOC-098"
+      ]
+    },
+    {
+      "id": "QP-110",
+      "category": "multi_term_pos",
+      "query": "C4/8 气管",
+      "relevant_ids": [
+        "DOC-100"
+      ]
+    }
+  ],
+  "q_neg": [
+    {
+      "id": "QN-001",
+      "query": "量子计算"
+    },
+    {
+      "id": "QN-002",
+      "query": "极光摄影"
+    },
+    {
+      "id": "QN-003",
+      "query": "恐龙化石"
+    },
+    {
+      "id": "QN-004",
+      "query": "南极科考站"
+    },
+    {
+      "id": "QN-005",
+      "query": "马拉松配速"
+    },
+    {
+      "id": "QN-006",
+      "query": "海底火山"
+    },
+    {
+      "id": "QN-007",
+      "query": "珊瑚礁修复"
+    },
+    {
+      "id": "QN-008",
+      "query": "大提琴调音"
+    },
+    {
+      "id": "QN-009",
+      "query": "航天发射窗口"
+    },
+    {
+      "id": "QN-010",
+      "query": "沙漠光伏电站"
+    },
+    {
+      "id": "QN-011",
+      "query": "陨石矿物成分"
+    },
+    {
+      "id": "QN-012",
+      "query": "古筝指法练习"
+    },
+    {
+      "id": "QN-013",
+      "query": "红树林湿地"
+    },
+    {
+      "id": "QN-014",
+      "query": "高山滑雪雪道"
+    },
+    {
+      "id": "QN-015",
+      "query": "风力发电机叶片"
+    },
+    {
+      "id": "QN-016",
+      "query": "陶艺拉坯釉色"
+    },
+    {
+      "id": "QN-017",
+      "query": "Kubernetes"
+    },
+    {
+      "id": "QN-018",
+      "query": "GraphQL"
+    },
+    {
+      "id": "QN-019",
+      "query": "PostgreSQL"
+    },
+    {
+      "id": "QN-020",
+      "query": "RedisCluster"
+    },
+    {
+      "id": "QN-021",
+      "query": "Prometheus"
+    },
+    {
+      "id": "QN-022",
+      "query": "ClickHouse"
+    },
+    {
+      "id": "QN-023",
+      "query": "ApacheKafka"
+    },
+    {
+      "id": "QN-024",
+      "query": "TensorRT"
+    },
+    {
+      "id": "QN-025",
+      "query": "Q9-Ultra"
+    },
+    {
+      "id": "QN-026",
+      "query": "Z88-Titanium"
+    },
+    {
+      "id": "QN-027",
+      "query": "v9.99"
+    },
+    {
+      "id": "QN-028",
+      "query": "99*88Z"
+    },
+    {
+      "id": "QN-029",
+      "query": "F5_Q_77"
+    },
+    {
+      "id": "QN-030",
+      "query": "33/999"
+    },
+    {
+      "id": "QN-031",
+      "query": "极地破冰船"
+    },
+    {
+      "id": "QN-032",
+      "query": "微距昆虫图鉴"
+    },
+    {
+      "id": "QN-033",
+      "query": "葡萄酒窖藏"
+    },
+    {
+      "id": "QN-034",
+      "query": "天文赤道仪"
+    },
+    {
+      "id": "QN-035",
+      "query": "蜂巢仿生材料"
+    },
+    {
+      "id": "QN-036",
+      "query": "水下考古打捞"
+    }
+  ],
+  "q_near_model": [
+    {
+      "id": "QNM-001",
+      "query": "M3-10",
+      "near_model": "M3_H_10 / M3-100",
+      "forbidden_decoy_ids": [
+        "DOC-057",
+        "DOC-093"
+      ]
+    },
+    {
+      "id": "QNM-002",
+      "query": "M3_H_10",
+      "near_model": "M3-10 / M3-100",
+      "forbidden_decoy_ids": [
+        "DOC-058",
+        "DOC-093"
+      ]
+    },
+    {
+      "id": "QNM-003",
+      "query": "2x12S",
+      "near_model": "2*11S / 1*12S",
+      "forbidden_decoy_ids": [
+        "DOC-062",
+        "DOC-063"
+      ]
+    },
+    {
+      "id": "QNM-004",
+      "query": "2*12S",
+      "near_model": "2*11S / 1*12S",
+      "forbidden_decoy_ids": [
+        "DOC-062",
+        "DOC-063"
+      ]
+    },
+    {
+      "id": "QNM-005",
+      "query": "X7",
+      "near_model": "X70",
+      "forbidden_decoy_ids": [
+        "DOC-065"
+      ]
+    },
+    {
+      "id": "QNM-006",
+      "query": "v2.1",
+      "near_model": "v2.10 / v2.1.2",
+      "forbidden_decoy_ids": [
+        "DOC-067",
+        "DOC-068"
+      ]
+    },
+    {
+      "id": "QNM-007",
+      "query": "v2.10",
+      "near_model": "v2.1 / v2.1.2",
+      "forbidden_decoy_ids": [
+        "DOC-066",
+        "DOC-068",
+        "DOC-104",
+        "DOC-111"
+      ]
+    },
+    {
+      "id": "QNM-008",
+      "query": "T3-Pro",
+      "near_model": "T3-Pro-Max / T3-Pro-Lite / fragments",
+      "forbidden_decoy_ids": [
+        "DOC-070",
+        "DOC-071",
+        "DOC-102"
+      ]
+    },
+    {
+      "id": "QNM-009",
+      "query": "T3-Pro-Max",
+      "near_model": "T3-Pro / T3-Pro-Lite",
+      "forbidden_decoy_ids": [
+        "DOC-069",
+        "DOC-071",
+        "DOC-106"
+      ]
+    },
+    {
+      "id": "QNM-010",
+      "query": "700*30C",
+      "near_model": "700*32C / 700x28C",
+      "forbidden_decoy_ids": [
+        "DOC-073",
+        "DOC-074"
+      ]
+    },
+    {
+      "id": "QNM-011",
+      "query": "700x30C",
+      "near_model": "700*32C / 700x28C",
+      "forbidden_decoy_ids": [
+        "DOC-073",
+        "DOC-074"
+      ]
+    },
+    {
+      "id": "QNM-012",
+      "query": "12/142",
+      "near_model": "12/148",
+      "forbidden_decoy_ids": [
+        "DOC-076"
+      ]
+    },
+    {
+      "id": "QNM-013",
+      "query": "15/100",
+      "near_model": "15/110",
+      "forbidden_decoy_ids": [
+        "DOC-078"
+      ]
+    },
+    {
+      "id": "QNM-014",
+      "query": "USB-C",
+      "near_model": "USB-C-3.2",
+      "forbidden_decoy_ids": [
+        "DOC-080"
+      ]
+    },
+    {
+      "id": "QNM-015",
+      "query": "A100-80G",
+      "near_model": "A100-40G",
+      "forbidden_decoy_ids": [
+        "DOC-082"
+      ]
+    },
+    {
+      "id": "QNM-016",
+      "query": "RTX-4090",
+      "near_model": "RTX-4090D",
+      "forbidden_decoy_ids": [
+        "DOC-084"
+      ]
+    },
+    {
+      "id": "QNM-017",
+      "query": "M4-Max",
+      "near_model": "M4-Pro",
+      "forbidden_decoy_ids": [
+        "DOC-086"
+      ]
+    },
+    {
+      "id": "QNM-018",
+      "query": "ISO-9001",
+      "near_model": "ISO-9001-2015",
+      "forbidden_decoy_ids": [
+        "DOC-088"
+      ]
+    },
+    {
+      "id": "QNM-019",
+      "query": "K-12",
+      "near_model": "K-120",
+      "forbidden_decoy_ids": [
+        "DOC-090"
+      ]
+    },
+    {
+      "id": "QNM-020",
+      "query": "H100-SXM",
+      "near_model": "H100-PCIe",
+      "forbidden_decoy_ids": [
+        "DOC-092"
+      ]
+    },
+    {
+      "id": "QNM-021",
+      "query": "B2-10",
+      "near_model": "B2_10",
+      "forbidden_decoy_ids": [
+        "DOC-095"
+      ]
+    },
+    {
+      "id": "QNM-022",
+      "query": "S24",
+      "near_model": "S24-Ultra",
+      "forbidden_decoy_ids": [
+        "DOC-097"
+      ]
+    },
+    {
+      "id": "QNM-023",
+      "query": "P1.5",
+      "near_model": "P1.50",
+      "forbidden_decoy_ids": [
+        "DOC-099"
+      ]
+    },
+    {
+      "id": "QNM-024",
+      "query": "C4/8",
+      "near_model": "C4/80",
+      "forbidden_decoy_ids": [
+        "DOC-101"
+      ]
+    }
+  ],
+  "cross_boundary_neg": [
+    {
+      "id": "QCB-001",
+      "boundary_type": "title_to_body",
+      "query": "深圳交货",
+      "decoy_doc_id": "DOC-123"
+    },
+    {
+      "id": "QCB-002",
+      "boundary_type": "paragraph_newline",
+      "query": "保修三年",
+      "decoy_doc_id": "DOC-124"
+    },
+    {
+      "id": "QCB-003",
+      "boundary_type": "sentence_period",
+      "query": "归档标准",
+      "decoy_doc_id": "DOC-125"
+    },
+    {
+      "id": "QCB-004",
+      "boundary_type": "clause_comma",
+      "query": "外勤夜间",
+      "decoy_doc_id": "DOC-126"
+    },
+    {
+      "id": "QCB-005",
+      "boundary_type": "clause_semicolon",
+      "query": "备份加密",
+      "decoy_doc_id": "DOC-127"
+    },
+    {
+      "id": "QCB-006",
+      "boundary_type": "sentence_exclamation",
+      "query": "预期验证",
+      "decoy_doc_id": "DOC-128"
+    },
+    {
+      "id": "QCB-007",
+      "boundary_type": "sentence_question",
+      "query": "机票酒店",
+      "decoy_doc_id": "DOC-129"
+    },
+    {
+      "id": "QCB-008",
+      "boundary_type": "paragraph_newline",
+      "query": "防潮箱镜头",
+      "decoy_doc_id": "DOC-130"
+    },
+    {
+      "id": "QCB-009",
+      "boundary_type": "paragraph_newline",
+      "query": "底噪处理",
+      "decoy_doc_id": "DOC-131"
+    },
+    {
+      "id": "QCB-010",
+      "boundary_type": "paragraph_newline",
+      "query": "快照回滚",
+      "decoy_doc_id": "DOC-132"
+    },
+    {
+      "id": "QCB-011",
+      "boundary_type": "paragraph_newline",
+      "query": "发票预算",
+      "decoy_doc_id": "DOC-133"
+    },
+    {
+      "id": "QCB-012",
+      "boundary_type": "title_to_body",
+      "query": "页眉弹窗",
+      "decoy_doc_id": "DOC-134"
+    },
+    {
+      "id": "QCB-013",
+      "boundary_type": "clause_comma",
+      "query": "电压重启",
+      "decoy_doc_id": "DOC-135"
+    },
+    {
+      "id": "QCB-014",
+      "boundary_type": "paragraph_newline",
+      "query": "冷库发货",
+      "decoy_doc_id": "DOC-136"
+    },
+    {
+      "id": "QCB-015",
+      "boundary_type": "paragraph_newline",
+      "query": "核心自我",
+      "decoy_doc_id": "DOC-137"
+    },
+    {
+      "id": "QCB-016",
+      "boundary_type": "paragraph_newline",
+      "query": "重试队列",
+      "decoy_doc_id": "DOC-138"
+    },
+    {
+      "id": "QCB-017",
+      "boundary_type": "clause_semicolon",
+      "query": "清洗标注",
+      "decoy_doc_id": "DOC-139"
+    },
+    {
+      "id": "QCB-018",
+      "boundary_type": "title_to_body",
+      "query": "双屏校准",
+      "decoy_doc_id": "DOC-140"
+    }
+  ],
+  "latency_queries": [
+    "支持EXW交付",
+    "Docker",
+    "睡眠整理",
+    "条款",
+    "700x30C",
+    "校验SHA256摘要",
+    "审计日志",
+    "启用WAL模式",
+    "备份",
+    "2×12S",
+    "12/142 碟刹",
+    "USB-C",
+    "ONNX",
+    "加密",
+    "校验",
+    "SHA256",
+    "APFS 延迟",
+    "降噪",
+    "ULID",
+    "参数标定",
+    "散热模组",
+    "预算",
+    "接口契约",
+    "质量检验",
+    "RTX-4090",
+    "K-12",
+    "A100-80G",
+    "ISO-9001",
+    "交货",
+    "12/142",
+    "深圳 条款",
+    "开启ACL鉴权",
+    "行程规划",
+    "索引",
+    "T3-Pro-Max",
+    "15/100",
+    "离线检索",
+    "2*12S",
+    "内存占用",
+    "WAL",
+    "DDP",
+    "散热",
+    "深圳",
+    "S24 布局",
+    "车型T3-Pro配置",
+    "采用DDP条款",
+    "缓存",
+    "契约",
+    "M4-Max",
+    "M3_H_10",
+    "Keychain",
+    "2x12S",
+    "升级v2.1固件",
+    "校准",
+    "电池续航",
+    "Pydantic",
+    "符合ISO-9001标准",
+    "崩溃恢复",
+    "权限 密钥",
+    "权限",
+    "ACL",
+    "A100-80G 训练",
+    "权限隔离",
+    "HKDF 密钥",
+    "H100-SXM",
+    "SQLite WAL",
+    "SQLite",
+    "离线 备份",
+    "HKDF",
+    "X7",
+    "v2.10",
+    "配置2*12S套件",
+    "版本回滚",
+    "EXW DDP",
+    "配置12/142桶轴",
+    "交货周期",
+    "M4-Max 内存",
+    "700*30C 胎压",
+    "POSIX",
+    "咖啡",
+    "v2.1 休眠",
+    "搭载M4-Max芯片",
+    "测试矩阵",
+    "FOB",
+    "复盘",
+    "采用APFS文件系统",
+    "配备A100-80G显存",
+    "基于SQLite索引",
+    "JSONL",
+    "T3-Pro",
+    "P1.5 螺纹",
+    "APFS",
+    "支持JSONL审计",
+    "M3_H_10 螺栓",
+    "C4/8 气管",
+    "密钥轮换",
+    "兼容700x30C轮组",
+    "M3-10",
+    "音频降噪",
+    "适配USB-C接口",
+    "归档",
+    "Markdown",
+    "使用HKDF派生",
+    "OAuth",
+    "T3-Pro 2x12S",
+    "X7 内录",
+    "EXW",
+    "路由",
+    "备份策略",
+    "v2.1"
+  ]
+}

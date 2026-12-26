@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synapse-core"
+version = "2.1.2"
+description = "VESTIGE (Synapse-Core v2.1.2) — What remains of who we were. Local-first, model-agnostic lifelong cognitive memory kernel."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+authors = [
+    { name = "ALing", email = "even2512191@gmail.com" },
+]
+keywords = [
+    "vestige",
+    "synapse-core",
+    "ai-memory",
+    "cognitive-memory",
+    "local-first",
+    "mcp",
+    "knowledge-graph",
+    "sqlite-fts5",
+    "sqlite-vec",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "pydantic>=2.0",
+    "PyYAML>=6.0",
+    "cryptography>=42.0",
+    "keyring>=25.0",
+    "numpy>=2.0",
+    "sqlite-vec>=0.1.6",
+    "apsw>=3.45",
+    "onnxruntime>=1.20",
+    "tokenizers>=0.20,<1.0",
+    "starlette>=0.40",
+    "uvicorn>=0.30",
+    "mcp>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+synapse = "synapse_core.interfaces.cli:main"
+synapse-mcp = "synapse_core.interfaces.mcp_server:main"
+synapse-explorer = "synapse_core.interfaces.explorer_api:main"
+
+[project.urls]
+Homepage = "https://github.com/Ling8626/VESTIGE"
+Repository = "https://github.com/Ling8626/VESTIGE"
+Issues = "https://github.com/Ling8626/VESTIGE/issues"
+Documentation = "https://github.com/Ling8626/VESTIGE/blob/main/docs/ARCHITECTURE_v2.1.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["synapse_core*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

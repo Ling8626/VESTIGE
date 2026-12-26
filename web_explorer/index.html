@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' http://127.0.0.1:* http://localhost:*; img-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>Synapse-Core v2.1.2 · 白盒认知工作台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-main">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">SC</div>
+        <div class="brand-copy">
+          <h1 class="brand-title">Synapse-Core <span class="version-pill">v2.1.2</span></h1>
+          <p class="brand-subtitle">本地白盒记忆治理工作台 · 127.0.0.1</p>
+        </div>
+      </div>
+
+      <form id="auth-form" class="auth-controls" autocomplete="off">
+        <label class="field-group field-compact" for="api-base-input">
+          <span class="field-label">本地 API</span>
+          <input id="api-base-input" type="text" value="" placeholder="http://127.0.0.1:8765" spellcheck="false">
+        </label>
+        <label class="field-group field-compact" for="token-input">
+          <span class="field-label">会话 Bearer Token（仅内存）</span>
+          <input id="token-input" type="password" value="" placeholder="输入 owner_human 钥匙" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="auth-actions">
+          <button id="connect-btn" type="submit" class="btn btn-primary">连接并刷新</button>
+          <button id="clear-token-btn" type="button" class="btn btn-ghost">清除会话</button>
+          <button id="theme-toggle-btn" type="button" class="btn btn-theme" aria-label="切换深色与浅色主题" title="一键切换深色 / 浅色工作台主题（仅内存）">☀ 浅色模式</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="session-meta">
+      <span id="caller-badge" class="badge badge-neutral">未连接</span>
+      <span id="status-banner" class="status-text" role="status" aria-live="polite">请输入本地会话 Token 后加载数据</span>
+    </div>
+  </header>
+
+  <div class="workbench-shell">
+    <aside class="sidebar-rail" aria-label="工作台指挥导航栏">
+      <div class="rail-section">
+        <div class="rail-heading">视图导航</div>
+        <nav class="view-nav" role="tablist" aria-label="Explorer Views">
+          <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-view="inbox">
+            <span class="nav-tab-label">视图 1 · 驾驶舱与收件箱</span>
+            <span id="inbox-count" class="count-pill">0</span>
+          </button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="explorer">
+            <span class="nav-tab-label">视图 2 · 档案与版本时间线</span>
+          </button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="graph">
+            <span class="nav-tab-label">视图 3 · 局部星图与遗忘模拟</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="rail-section rail-capsules-section">
+        <div class="rail-heading">记忆舱快捷抽屉</div>
+        <div id="sidebar-capsules" class="rail-capsule-list">
+          <div class="rail-empty">连接后展示已授权记忆舱</div>
+        </div>
+      </div>
+
+      <div class="rail-section rail-doctor-section">
+        <div class="rail-heading">Memory Doctor 状态</div>
+        <div id="sidebar-doctor-card" class="rail-doctor-card is-idle">
+          <div class="rail-doctor-row">
+            <span class="health-lamp" aria-hidden="true"></span>
+            <span id="sidebar-doctor-title" class="rail-doctor-title">等待体检同步</span>
+          </div>
+          <div id="sidebar-doctor-meta" class="rail-doctor-meta">连接后自动执行 6 项白盒核验</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <!-- View 1: Pending Review & Health Inbox (Task 5.2 + Workbench Upgrade) -->
+      <section id="view-inbox" class="view-panel is-active" data-panel="inbox" aria-label="待审与健康收件箱">
+        <div class="split-workbench split-workbench-inbox">
+          <div class="center-column">
+            <section class="card-section" aria-labelledby="dashboard-heading">
+              <div class="section-header">
+                <div>
+                  <h2 id="dashboard-heading">首页健康指标与空间总览</h2>
+                  <span class="section-hint">实时统计当前授权调用方可见的记忆资产与认知分布</span>
+                </div>
+                <button id="refresh-inbox-btn" type="button" class="btn btn-secondary">刷新面板</button>
+              </div>
+              <div id="dashboard-metrics" class="kpi-grid"></div>
+              <div class="split-grid">
+                <div class="subpanel">
+                  <h3 class="subpanel-title">记忆舱状态（Capsules）</h3>
+                  <div id="capsule-grid" class="capsule-grid"></div>
+                </div>
+                <div class="subpanel">
+                  <h3 class="subpanel-title">六大认知区占比分布（Zones）</h3>
+                  <div id="zone-breakdown" class="zone-bars-list"></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card-section" aria-labelledby="inbox-heading">
+              <div class="section-header">
+                <div>
+                  <h2 id="inbox-heading">冲突与候选规则审批中心（Review Inbox）</h2>
+                  <span class="section-hint">严格经 CallerGuard 鉴权，由服务端绑定审批者身份</span>
+                </div>
+              </div>
+              <div id="inbox-list" class="inbox-list"></div>
+            </section>
+          </div>
+
+          <aside class="right-column">
+            <section class="card-section right-sticky-panel" aria-labelledby="doctor-heading">
+              <div class="section-header">
+                <h2 id="doctor-heading">Memory Doctor 六项白盒体检</h2>
+                <div id="doctor-summary" class="doctor-summary"></div>
+              </div>
+              <div id="doctor-restricted-banner" class="notice notice-muted" hidden></div>
+              <div id="doctor-checks-grid" class="checks-grid"></div>
+              <div id="doctor-findings-list" class="findings-list"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- View 2: Six-Zone Memory Explorer Archive Cards & Entity Timeline (Task 5.3 + Workbench Upgrade) -->
+      <section id="view-explorer" class="view-panel" data-panel="explorer" hidden aria-label="六区档案与版本时间线">
+        <div class="split-workbench split-workbench-explorer">
+          <div class="center-column">
+            <section class="card-section" aria-labelledby="explorer-heading">
+              <div class="section-header">
+                <div>
+                  <h2 id="explorer-heading">六区记忆档案台（Six-Zone Memory Explorer）</h2>
+                  <span class="section-hint">点击任意卡片右侧同屏刷新不可变版本时间线；绝密记忆仅显示脱敏存根</span>
+                </div>
+                <div id="explorer-count-summary" class="section-hint">等待加载档案列表</div>
+              </div>
+
+              <form id="explorer-filter-form" class="filter-grid" autocomplete="off">
+                <label class="field-group" for="explorer-capsule-filter">
+                  <span class="field-label">记忆舱（Capsule）</span>
+                  <input id="explorer-capsule-filter" type="text" list="explorer-capsule-options" placeholder="全部已授权舱（如 cap_work）" spellcheck="false">
+                  <datalist id="explorer-capsule-options"></datalist>
+                </label>
+                <label class="field-group" for="explorer-zone-filter">
+                  <span class="field-label">认知区（Zone）</span>
+                  <select id="explorer-zone-filter">
+                    <option value="">全部六区</option>
+                    <option value="working">Working 短期草稿</option>
+                    <option value="episodic">Episodic 经历流水</option>
+                    <option value="factual">Factual 客观事实</option>
+                    <option value="preference">Preference 长期偏好</option>
+                    <option value="summary">Summary 阶段摘要</option>
+                    <option value="procedural">Procedural 执行 SOP</option>
+                  </select>
+                </label>
+                <label class="field-group" for="explorer-entity-filter">
+                  <span class="field-label">实体标识（entity_ref）</span>
+                  <input id="explorer-entity-filter" type="text" placeholder="如 proj:atlas / org:nordic" spellcheck="false">
+                </label>
+                <label class="field-group" for="explorer-status-filter">
+                  <span class="field-label">版本状态</span>
+                  <select id="explorer-status-filter">
+                    <option value="active">active（当前活跃）</option>
+                    <option value="all">all（含历史/候选）</option>
+                    <option value="candidate">candidate（待审候选）</option>
+                    <option value="superseded">superseded（已被替代）</option>
+                    <option value="rejected">rejected（已驳回）</option>
+                    <option value="archived">archived（已归档）</option>
+                    <option value="conflict_quarantined">conflict_quarantined（冲突隔离）</option>
+                  </select>
+                </label>
+                <label class="field-group" for="explorer-trust-filter">
+                  <span class="field-label">可信度（Trust Tier）</span>
+                  <select id="explorer-trust-filter">
+                    <option value="">全部可信度</option>
+                    <option value="verified">verified（人工已核实）</option>
+                    <option value="observed">observed（客观观察）</option>
+                    <option value="inferred">inferred（AI 归纳推断）</option>
+                  </select>
+                </label>
+                <label class="field-group" for="explorer-immune-filter">
+                  <span class="field-label">衰减免疫锁</span>
+                  <select id="explorer-immune-filter">
+                    <option value="">全部</option>
+                    <option value="true">仅免疫锁定（immune）</option>
+                    <option value="false">仅可衰减（non-immune）</option>
+                  </select>
+                </label>
+                <label class="field-group" for="explorer-tag-filter">
+                  <span class="field-label">标签 / 徽章过滤</span>
+                  <input id="explorer-tag-filter" type="text" placeholder="如 IMMUNE / ROLLBACK / FROZEN" spellcheck="false">
+                </label>
+                <div class="filter-toggles">
+                  <label class="check-label" for="explorer-secrets-check">
+                    <input id="explorer-secrets-check" type="checkbox">
+                    <span>显示绝密锁定存根（仅代号）</span>
+                  </label>
+                  <label class="check-label" for="explorer-frozen-check">
+                    <input id="explorer-frozen-check" type="checkbox">
+                    <span>包含已封存历史舱（Frozen）</span>
+                  </label>
+                </div>
+                <div class="filter-actions">
+                  <button id="explorer-apply-btn" type="submit" class="btn btn-primary">筛选并加载</button>
+                  <button id="explorer-reset-btn" type="button" class="btn btn-ghost">重置条件</button>
+                </div>
+              </form>
+
+              <div id="explorer-cards-list" class="archive-grid"></div>
+
+              <div class="pager-bar">
+                <button id="explorer-page-prev" type="button" class="btn btn-secondary" disabled>上一页</button>
+                <button id="explorer-page-next" type="button" class="btn btn-secondary" disabled>下一页</button>
+              </div>
+            </section>
+          </div>
+
+          <aside class="right-column">
+            <section id="timeline-panel" class="card-section right-sticky-panel" aria-labelledby="timeline-heading">
+              <div class="section-header">
+                <div>
+                  <h2 id="timeline-heading">实体与节点版本时间线（Entity Timeline）</h2>
+                  <span class="section-hint">不可变追加版本链（DAG 无环）；回滚永远追加新节点，历史 .md 零改写</span>
+                </div>
+                <div id="timeline-status" class="doctor-summary"></div>
+              </div>
+
+              <form id="timeline-lookup-form" class="timeline-lookup-grid" autocomplete="off">
+                <label class="field-group" for="timeline-node-input">
+                  <span class="field-label">按节点 ID（node_id）</span>
+                  <input id="timeline-node-input" type="text" placeholder="点击左侧卡片或输入 ULID" spellcheck="false">
+                </label>
+                <label class="field-group" for="timeline-capsule-input">
+                  <span class="field-label">或按记忆舱（capsule_id）</span>
+                  <input id="timeline-capsule-input" type="text" list="explorer-capsule-options" placeholder="如 cap_work" spellcheck="false">
+                </label>
+                <label class="field-group" for="timeline-entity-input">
+                  <span class="field-label">实体（entity_ref）</span>
+                  <input id="timeline-entity-input" type="text" placeholder="如 proj:atlas" spellcheck="false">
+                </label>
+                <label class="field-group" for="timeline-slot-input">
+                  <span class="field-label">可选槽位（slot_key）</span>
+                  <input id="timeline-slot-input" type="text" placeholder="如 oncall_rotation" spellcheck="false">
+                </label>
+                <label class="check-label" for="timeline-frozen-check">
+                  <input id="timeline-frozen-check" type="checkbox">
+                  <span>含封存历史舱</span>
+                </label>
+                <div class="filter-actions">
+                  <button id="timeline-load-btn" type="submit" class="btn btn-primary">查询版本链</button>
+                </div>
+              </form>
+
+              <div id="timeline-feedback" class="notice notice-muted" hidden></div>
+              <div id="timeline-chains" class="timeline-chains"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- View 3: Local 1-2 Hop Strong-Edge Ego-Graph & +N Days Read-Only Decay Simulator (Task 5.4 + Workbench Upgrade) -->
+      <section id="view-graph" class="view-panel" data-panel="graph" hidden aria-label="局部星图与遗忘模拟">
+        <div class="split-workbench split-workbench-graph">
+          <div class="center-column">
+            <section class="card-section" aria-labelledby="graph-heading">
+              <div class="section-header">
+                <div>
+                  <h2 id="graph-heading">局部探照灯星图（Local Ego-Graph · 严格 1～2 跳强边）</h2>
+                  <span class="section-hint">仅展示经 CallerGuard 授权的 4 类强边（BELONGS_TO / DERIVED_FROM / CAUSED_BY / SUPERSEDED_BY），绝不渲染绝密节点</span>
+                </div>
+                <div id="graph-summary" class="doctor-summary"></div>
+              </div>
+
+              <form id="graph-query-form" class="filter-grid" autocomplete="off">
+                <label class="field-group" for="graph-center-input">
+                  <span class="field-label">中心节点 ID（center_node_id）</span>
+                  <input id="graph-center-input" type="text" placeholder="输入节点 ULID（优先）" spellcheck="false">
+                </label>
+                <label class="field-group" for="graph-capsule-input">
+                  <span class="field-label">或按记忆舱（capsule_id）</span>
+                  <input id="graph-capsule-input" type="text" list="explorer-capsule-options" placeholder="如 cap_work" spellcheck="false">
+                </label>
+                <label class="field-group" for="graph-entity-input">
+                  <span class="field-label">实体标识（entity_ref）</span>
+                  <input id="graph-entity-input" type="text" placeholder="如 proj:atlas" spellcheck="false">
+                </label>
+                <label class="field-group" for="graph-hops-select">
+                  <span class="field-label">跳数半径（hops ∈ {1, 2}）</span>
+                  <select id="graph-hops-select">
+                    <option value="2" selected>2 跳局部星图（默认）</option>
+                    <option value="1">1 跳直接强边</option>
+                  </select>
+                </label>
+                <label class="field-group" for="graph-max-nodes-input">
+                  <span class="field-label">最大节点数（1..200）</span>
+                  <input id="graph-max-nodes-input" type="number" min="1" max="200" step="1" value="60">
+                </label>
+                <div class="filter-toggles">
+                  <label class="check-label" for="graph-frozen-check">
+                    <input id="graph-frozen-check" type="checkbox">
+                    <span>包含已封存历史舱（Frozen）</span>
+                  </label>
+                  <label class="check-label" for="graph-cross-capsule-check">
+                    <input id="graph-cross-capsule-check" type="checkbox">
+                    <span>允许跨舱强边关联</span>
+                  </label>
+                </div>
+                <div class="filter-actions">
+                  <button id="graph-load-btn" type="submit" class="btn btn-primary">生成局部星图</button>
+                  <button id="graph-reset-btn" type="button" class="btn btn-ghost">重置条件</button>
+                </div>
+              </form>
+
+              <div id="graph-feedback" class="notice notice-muted" hidden></div>
+
+              <div class="subpanel graph-canvas-panel">
+                <div class="graph-canvas-header">
+                  <h3 class="subpanel-title">纯本地 SVG 探照灯图谱（点击节点刷新右侧详情）</h3>
+                  <div class="edge-legend" aria-label="强边图例">
+                    <span class="legend-chip legend-belongs">BELONGS_TO</span>
+                    <span class="legend-chip legend-derived">DERIVED_FROM</span>
+                    <span class="legend-chip legend-caused">CAUSED_BY</span>
+                    <span class="legend-chip legend-superseded">SUPERSEDED_BY</span>
+                  </div>
+                </div>
+                <div id="graph-svg-container" class="graph-svg-stage"></div>
+              </div>
+            </section>
+
+            <section class="card-section" aria-labelledby="decay-heading">
+              <div class="section-header">
+                <div>
+                  <h2 id="decay-heading">+N 天遗忘模拟滑块（ACT-R 100% 只读推演）</h2>
+                  <span class="section-hint">免疫节点带 [IMMUNE] 锁亮度恒定 1.0；非免疫节点按实时计算平滑变暗且不跌破 r_min；零写入磁盘或数据库</span>
+                </div>
+                <div id="decay-summary" class="doctor-summary">
+                  <span class="badge badge-ok">100% 只读模拟</span>
+                </div>
+              </div>
+
+              <form id="decay-sim-form" class="decay-controls" autocomplete="off">
+                <div class="decay-slider-row">
+                  <label class="field-group decay-slider-group" for="decay-offset-slider">
+                    <span class="field-label">时间偏移滑块（+0 ～ +365 天）</span>
+                    <input id="decay-offset-slider" type="range" min="0" max="365" step="1" value="0">
+                  </label>
+                  <label class="field-group" for="decay-offset-input">
+                    <span class="field-label">精确偏移天数（0..36500）</span>
+                    <input id="decay-offset-input" type="number" min="0" max="36500" step="1" value="0">
+                  </label>
+                  <div class="decay-presets" role="group" aria-label="快捷时间档位">
+                    <button type="button" class="btn btn-ghost decay-preset-btn" data-days="0">+0 天</button>
+                    <button type="button" class="btn btn-ghost decay-preset-btn" data-days="7">+7 天</button>
+                    <button type="button" class="btn btn-ghost decay-preset-btn" data-days="30">+30 天</button>
+                    <button type="button" class="btn btn-ghost decay-preset-btn" data-days="90">+90 天</button>
+                    <button type="button" class="btn btn-ghost decay-preset-btn" data-days="365">+365 天</button>
+                  </div>
+                </div>
+
+                <div class="filter-grid">
+                  <label class="field-group" for="decay-capsule-input">
+                    <span class="field-label">限定记忆舱（可选）</span>
+                    <input id="decay-capsule-input" type="text" list="explorer-capsule-options" placeholder="留空表示全部已授权舱" spellcheck="false">
+                  </label>
+                  <label class="field-group" for="decay-entity-input">
+                    <span class="field-label">限定实体（可选）</span>
+                    <input id="decay-entity-input" type="text" placeholder="如 proj:atlas" spellcheck="false">
+                  </label>
+                  <div class="filter-toggles">
+                    <label class="check-label" for="decay-frozen-check">
+                      <input id="decay-frozen-check" type="checkbox">
+                      <span>含封存历史舱（Frozen）</span>
+                    </label>
+                    <label class="check-label" for="decay-sync-graph-check">
+                      <input id="decay-sync-graph-check" type="checkbox" checked>
+                      <span>同步映射亮度至当前星图</span>
+                    </label>
+                  </div>
+                  <div class="filter-actions">
+                    <button id="decay-run-btn" type="submit" class="btn btn-primary">运行只读衰减模拟</button>
+                  </div>
+                </div>
+              </form>
+
+              <div id="decay-feedback" class="notice notice-muted" hidden></div>
+              <div id="decay-results-list" class="decay-grid"></div>
+            </section>
+          </div>
+
+          <aside class="right-column">
+            <div class="graph-side-stack right-sticky-panel">
+              <section class="card-section" aria-label="选中节点白盒详情">
+                <h3 class="subpanel-title">当前选中节点白盒详情</h3>
+                <div id="graph-node-detail" class="node-detail-box">尚未加载局部星图</div>
+              </section>
+              <section class="card-section" aria-label="局部强边账本">
+                <h3 class="subpanel-title">局部强边账本（Strong Edges）</h3>
+                <div id="graph-edges-list" class="edge-ledger"></div>
+              </section>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>Synapse-Core v2.1.2 · 纯本地零外部 CDN 双主题三栏认知工作台 · 所有写入落盘至权威账本并经 Memory Doctor 可复核</span>
+  </footer>
+
+  <script src="./inbox.js" defer></script>
+  <script src="./explorer.js" defer></script>
+  <script src="./graph.js" defer></script>
+</body>
+</html>
