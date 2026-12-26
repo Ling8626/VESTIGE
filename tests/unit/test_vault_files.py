@@ -571,6 +571,10 @@ def test_macos_fullfsync_availability_fallback_and_real_error_propagation(
             assert res.method == "fsync"
         assert res.elapsed_ms >= 0.0
 
+        # Ensure F_FULLFSYNC exists on non-macOS platforms so mocked fallback/error paths execute
+        if not hasattr(fcntl, "F_FULLFSYNC"):
+            monkeypatch.setattr(fcntl, "F_FULLFSYNC", 51, raising=False)
+
         # Simulate ENOTSUP on F_FULLFSYNC -> must cleanly fall back to os.fsync
         def _enotsup_fcntl(_fd: int, _cmd: int, *_args: Any) -> int:
             raise OSError(errno.ENOTSUP, "Operation not supported")
