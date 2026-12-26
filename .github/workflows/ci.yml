@@ -65,11 +65,11 @@ jobs:
           "
 
       - name: Run full unit test suite
-        run: pytest -q tests/unit/
+        run: python -m pytest -q tests/unit/
 
       - name: Run deterministic Eval gates (skipping local ONNX weight benchmark)
         run: |
-          pytest -q \
+          python -m pytest -q \
             tests/eval_suite/test_eval_phase1.py \
             tests/eval_suite/test_eval_phase2.py \
             tests/eval_suite/test_eval_phase3.py \
