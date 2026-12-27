@@ -1,0 +1,134 @@
+/* Universe keeps its own contrast and interaction layer across workspace themes. */
+#universe {
+  --ink: #f5f4ff;
+  --secondary: #d5daef;
+  --quiet: #b1b8d2;
+  --accent: #d4c2ff;
+  --focus: #d4c2ff;
+  --edge: 1px solid #c9d4ff29;
+  --space-panel: #101427e8;
+  --frame: clamp(18px, 2.4vw, 46px);
+  --shelf: 102px;
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  background: #060812;
+  color-scheme: dark;
+  color: var(--ink);
+  overflow: hidden;
+  user-select: none;
+  overscroll-behavior: none;
+}
+#star-field, #sky-labels { position: absolute; inset: 0; width: 100%; height: 100%; }
+#star-field { display: block; touch-action: none; cursor: grab; }
+#star-field:focus-visible { outline: 1px solid #d4c2ff75; outline-offset: -1px; }
+#star-field.is-pointing { cursor: pointer; }
+#star-field:active { cursor: grabbing; }
+#universe.immersive .sky-overlay { display: none; }
+.sky-top, .sky-bottom { position: absolute; left: 0; right: 0; display: flex; pointer-events: none; }
+.sky-top {
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  top: 0;
+  padding: var(--frame) var(--frame) 44px;
+  background: linear-gradient(180deg,#050814b0,transparent);
+}
+.sky-brand { display: flex; gap: 13px; align-items: center; min-width: 0; }
+.sky-brand h1 { font: 500 17px/1.3 var(--display); letter-spacing: .22em; }
+.sky-brand h1 span { font: 400 13px/1.3 var(--sans); letter-spacing: .14em; color: var(--secondary); }
+#sky-status { font-size: 12px; color: var(--quiet); margin-top: 4px; }
+.sky-bottom {
+  bottom: 0;
+  padding: 40px 0 calc(24px + env(safe-area-inset-bottom));
+  justify-content: center;
+  background: linear-gradient(0deg,#05081493,transparent);
+}
+#sky-tools, .sky-actions, .camera-bar, #sky-help, .sky-label { pointer-events: auto; }
+.camera-bar, .sky-actions { display: flex; gap: 3px; align-items: center; }
+.camera-bar, .sky-actions:not(:empty) > button, #sky-help, #sky-hover {
+  border: var(--edge);
+  background: var(--space-panel);
+  box-shadow: 0 7px 30px #02030d42;
+}
+.camera-bar { padding: 5px; border-radius: 25px; }
+.camera-bar button, .sky-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 22px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 10px;
+  color: var(--secondary);
+  font-size: var(--small);
+}
+.sky-actions button, #sky-orbit, #sky-fly { padding-inline: 15px; }
+.camera-bar button[aria-pressed="true"] { color: #ede7ff; background: #b29ef833; }
+.camera-bar button:enabled:hover, .sky-actions button:enabled:hover { background: #353452; color: white; }
+.camera-bar button:disabled { opacity: .36; }
+.camera-divider { width: 1px; height: 18px; margin: 0 6px; background-color: #c9d4ff30; }
+#sky-help {
+  position: absolute;
+  bottom: var(--shelf);
+  padding: 18px 22px;
+  width: min(310px, calc(100% - 24px));
+  max-height: calc(100dvh - 180px);
+  overflow: auto;
+  border-radius: 18px;
+}
+#sky-help h2 { font-size: 15px; }
+#sky-help dl { display: grid; grid-template-columns: auto auto; margin-bottom: 0; gap: 10px; font-size: 13px; }
+#sky-help dt { color: var(--secondary); }
+#sky-help dd { margin: 0; text-align: right; color: var(--quiet); }
+#sky-labels { pointer-events: none; }
+.sky-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 10px;
+  height: 32px;
+  border-radius: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .13em;
+  color: var(--secondary);
+  text-shadow: 0 1px 4px #050817, 0 0 10px #050817;
+  background: radial-gradient(ellipse, #080b1c97, transparent 74%);
+}
+.sky-label.is-cluster { font: 12px var(--mono); color: #ced2ec; letter-spacing: .02em; background: #090c1ccb; }
+.sky-label:hover, .sky-label:focus-visible { color: white; background: #22223fdb; }
+#sky-hover {
+  position: absolute;
+  inset: 0 auto auto 0;
+  border-radius: 12px;
+  max-width: min(256px, 78vw);
+  padding: 10px 14px;
+  pointer-events: none;
+}
+#sky-hover strong, #sky-hover span {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#sky-hover span { margin-top: 3px; font-size: 12px; color: var(--quiet); }
+@media (max-width: 620px) {
+  #universe { --frame: 16px; }
+  .sky-top { flex-wrap: wrap; gap: 8px; }
+  .sky-brand h1 { font-size: 14px; }
+  .sky-brand h1 span { display: none; }
+  .sky-brand img { width: 29px; height: 29px; }
+  .camera-bar, .sky-actions { gap: 1px; }
+  .camera-bar button { min-width: 36px; padding: 0 6px; gap: 4px; }
+  .camera-divider { margin: 0 3px; }
+  #sky-orbit, #sky-fly { padding-inline: 9px; }
+  .camera-bar .icon { width: 16px; }
+}
+@media (max-width: 358px) {
+  #sky-orbit .icon, #sky-fly .icon { display: none; }
+}

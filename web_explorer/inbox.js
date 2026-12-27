@@ -58,6 +58,20 @@
     return node;
   }
 
+  // Destination requests are handled inside the live session, with no record
+  // bodies in navigation state. Frozen records require their own explicit gate.
+  function memoryLink(doc, node, destination = "sky") {
+    if (!node?.id || node.locked || node.privacy_level === "vault_secret" ||
+        node.capsule_status === "frozen" || node.effective_status !== "active") return null;
+    const title = { sky:"星海定位", graph:"关系图谱", explorer:"版本时间线" }[destination];
+    if (!title) return null;
+    const link = createEl(doc, "button", "btn memory-link", title);
+    link.setAttribute("type", "button");
+    link.setAttribute("data-destination", destination);
+    link.setAttribute("data-memory-id", node.id);
+    return link;
+  }
+
   function createTokenSession() {
     let memToken = "";
     return {
@@ -84,7 +98,8 @@
         ? doc.getElementById("theme-toggle-btn")
         : null;
       if (btn) {
-        btn.textContent = current === "dark" ? "☀ 浅色模式" : "☾ 深色模式";
+        btn.title = current === "dark" ? "切换到浅色主题" : "切换到深色主题";
+        btn.setAttribute("aria-label", btn.title);
       }
       return current;
     }
@@ -104,6 +119,10 @@
     if (!trimmed) return DEFAULT_API_BASE;
     if (!/^https?:\/\/(127\.0\.0\.1|localhost)(:\d{1,5})?$/i.test(trimmed)) {
       throw new Error("仅允许连接本机回环地址（127.0.0.1 / localhost）。");
+    }
+    const port = trimmed.match(/:(\d+)$/);
+    if (port && (Number(port[1]) < 1 || Number(port[1]) > 65535)) {
+      throw new Error("端口应在 1～65535 之间。");
     }
     return trimmed;
   }
@@ -155,115 +174,125 @@
     return payload;
   }
 
-  function renderSidebarCapsules(doc, caps, onSelectCapsule) {
-    const railEl = doc.getElementById("sidebar-capsules");
-    if (!railEl) return;
-    if (!Array.isArray(caps) || caps.length === 0) {
-      railEl.replaceChildren(createEl(doc, "div", "rail-empty", "当前无授权可见记忆舱"));
+  function renderCapsules(doc, caps, select) {
+    const rail = doc.getElementById("sidebar-capsules");
+    const grid = doc.getElementById("capsule-grid");
+    const shortcut = (cap, className) => {
+      const button = createEl(doc, "button", className);
+      button.setAttribute("type", "button");
+      button.setAttribute("data-capsule-shortcut", String(cap.capsule_id));
+      button.addEventListener("click", () => select?.(String(cap.capsule_id)));
+      return button;
+    };
+    if (!caps.length) {
+      for (const el of [rail, grid]) {
+        if (el) el.replaceChildren(createEl(doc, "div", "rail-empty", "当前没有可见胶囊"));
+      }
       return;
     }
-    const btns = caps.map((c) => {
-      const btn = createEl(doc, "button", "rail-capsule-btn");
-      btn.setAttribute("type", "button");
-      btn.setAttribute("data-capsule-shortcut", String(c.capsule_id));
-      const top = createEl(doc, "div", "rail-capsule-top");
-      top.appendChild(createEl(doc, "span", "", String(c.capsule_id)));
-      top.appendChild(createEl(doc, "span", "badge badge-neutral", String(c.active_count || 0)));
-      btn.appendChild(top);
-      btn.appendChild(
-        createEl(doc, "div", "rail-capsule-sub", String(c.rigor_profile) + " · " + String(c.capsule_status))
-      );
-      if (typeof onSelectCapsule === "function") {
-        btn.addEventListener("click", () => onSelectCapsule(String(c.capsule_id)));
+    if (rail) {
+      rail.replaceChildren(...caps.map((cap) => {
+        const button = shortcut(cap, "rail-capsule-btn");
+        button.appendChild(createEl(doc, "span", "capsule-name", cap.capsule_id));
+        button.appendChild(createEl(doc, "span", "capsule-value", cap.active_count));
+        return button;
+      }));
+    }
+    if (grid) {
+      const header = createEl(doc, "div", "capsule-row capsule-header");
+      for (const label of ["名称与状态", "活跃", "候选", "总计"]) {
+        header.appendChild(createEl(doc, "span", "", label));
       }
-      return btn;
-    });
-    railEl.replaceChildren(...btns);
+      const rows = caps.map((cap) => {
+        const button = shortcut(cap, "capsule-row");
+        const name = createEl(doc, "span", "capsule-name", cap.capsule_id);
+        name.appendChild(createEl(doc, "small", "", cap.rigor_profile + " · " + cap.capsule_status));
+        button.appendChild(name);
+        for (const key of ["active_count", "candidate_count", "total_visible_count"]) {
+          button.appendChild(createEl(doc, "span", "capsule-value", cap[key]));
+        }
+        button.setAttribute("aria-label", cap.capsule_id + "，" + cap.rigor_profile + "，" + cap.capsule_status
+          + "，活跃 " + cap.active_count + "，候选 " + cap.candidate_count + "，总计 " + cap.total_visible_count + "。查看档案");
+        return button;
+      });
+      grid.replaceChildren(header, ...rows);
+    }
   }
 
-  function renderZoneBars(doc, byZone) {
-    const zonesEl = doc.getElementById("zone-breakdown");
-    if (!zonesEl) return;
-    const zKeys = Object.keys(ZONE_LABELS);
-    let total = 0;
-    for (const k of zKeys) total += Number((byZone && byZone[k]) || 0);
-
-    const rows = zKeys.map((zKey) => {
-      const val = Number((byZone && byZone[zKey]) || 0);
-      const pct = total > 0 ? Math.round((val / total) * 100) : 0;
-      const row = createEl(doc, "div", "zone-bar-row");
-      const head = createEl(doc, "div", "zone-bar-head");
-      head.appendChild(createEl(doc, "span", "zone-bar-label", ZONE_LABELS[zKey]));
-      head.appendChild(createEl(doc, "span", "zone-bar-val", "节点数：" + val + " (" + pct + "%)"));
-      row.appendChild(head);
-      const track = createEl(doc, "div", "zone-bar-track");
-      const fill = createEl(doc, "div", "zone-bar-fill zone-" + zKey);
-      if (fill.style) fill.style.width = String(pct) + "%";
-      track.appendChild(fill);
-      row.appendChild(track);
-      return row;
-    });
-    zonesEl.replaceChildren(...rows);
+  function renderZones(doc, byZone) {
+    const host = doc.getElementById("zone-breakdown");
+    if (!host) return;
+    const zones = Object.keys(ZONE_LABELS);
+    const total = zones.reduce((sum, key) => sum + Number(byZone[key] || 0), 0);
+    if (!total) {
+      host.replaceChildren(createEl(doc, "p", "section-hint", "暂无可统计的认知区数据。"));
+      return;
+    }
+    const ring = createEl(doc, "div", "zone-ring");
+    ring.setAttribute("aria-hidden", "true");
+    const center = createEl(doc, "div", "zone-center");
+    center.appendChild(createEl(doc, "strong", "", total));
+    center.appendChild(createEl(doc, "span", "", "可见节点"));
+    ring.appendChild(center);
+    const list = createEl(doc, "ul", "zone-list");
+    const stops = [];
+    let cumulative = 0;
+    for (const zone of zones) {
+      const count = Number(byZone[zone] || 0);
+      const share = count * 100 / total;
+      if (count > 0) {
+        const end = cumulative + share;
+        const gap = count === total ? 0 : Math.min(0.42, share / 6);
+        stops.push("var(--zone-" + zone + ") " + cumulative + "% " + (end - gap) + "%");
+        if (gap) stops.push("transparent " + (end - gap) + "% " + end + "%");
+        cumulative = end;
+      }
+      const item = createEl(doc, "li", "zone-" + zone);
+      const action = createEl(doc, "button", "zone-action");
+      action.setAttribute("type", "button");
+      action.setAttribute("data-zone-shortcut", zone);
+      action.setAttribute("title", "查看该区的全部可见版本");
+      const [english, ...label] = ZONE_LABELS[zone].split(" ");
+      const name = createEl(doc, "span", "zone-name", label.join(" "));
+      name.appendChild(createEl(doc, "small", "", english));
+      action.appendChild(name);
+      action.appendChild(createEl(doc, "span", "zone-count", count));
+      const pct = count && share < 0.1 ? "<0.1%" : Number(share.toFixed(1)) + "%";
+      action.appendChild(createEl(doc, "span", "zone-share", pct));
+      item.appendChild(action);
+      list.appendChild(item);
+    }
+    if (ring.style) ring.style.backgroundImage = "conic-gradient(" + stops.join(",") + ")";
+    host.replaceChildren(ring, list);
   }
 
   function renderDashboard(doc, overview, onSelectCapsule) {
-    const metricsEl = doc.getElementById("dashboard-metrics");
-    const capsulesEl = doc.getElementById("capsule-grid");
-    const badgeEl = doc.getElementById("caller-badge");
-    const inboxCountEl = doc.getElementById("inbox-count");
-
-    const counts = (overview && overview.counts) || {};
-    const pendingCount = Number(counts.pending_reviews_count || 0);
-    if (badgeEl) {
-      badgeEl.className = "badge badge-ok";
-      badgeEl.textContent = "已认证：" + String((overview && overview.profile_id) || "unknown");
+    const metrics = doc.getElementById("dashboard-metrics");
+    const badge = doc.getElementById("caller-badge");
+    const counts = overview.counts;
+    const caps = overview.capsules;
+    if (badge) {
+      badge.className = "badge badge-ok";
+      badge.textContent = String(overview.profile_id);
     }
-    if (inboxCountEl) {
-      inboxCountEl.className = pendingCount > 0 ? "count-pill has-pending" : "count-pill";
-      inboxCountEl.textContent = String(pendingCount);
-    }
-
-    const caps = Array.isArray(overview && overview.capsules) ? overview.capsules : [];
-    if (metricsEl) {
+    if (metrics) {
       const kpis = [
-        ["可见记忆节点", counts.total_visible_nodes || 0, ""],
-        ["待审冲突 / 候选", pendingCount, pendingCount > 0 ? "is-warn" : "is-ok"],
-        ["免疫核心节点", counts.immune_count || 0, "is-ok"],
-        ["可衰减经历节点", counts.non_immune_count || 0, ""],
-        ["锁定绝密存根", counts.locked_secret_stubs_count || 0, "is-warn"],
-        ["可见记忆舱", caps.length, "is-indigo"],
+        ["可见节点", counts.total_visible_nodes, "is-accent"],
+        ["记忆胶囊", caps.length],
+        ["免疫节点", counts.immune_count],
+        ["可衰减节点", counts.non_immune_count],
+        ["锁定存根", counts.locked_secret_stubs_count],
+        ["待审核", counts.pending_reviews_count, counts.pending_reviews_count > 0 ? "is-warn" : ""],
       ];
-      const nodes = kpis.map(([label, val, tone]) => {
-        const card = createEl(doc, "div", tone ? "kpi-card " + tone : "kpi-card");
-        card.appendChild(createEl(doc, "div", "kpi-label", label));
-        card.appendChild(createEl(doc, "div", "kpi-value", val));
-        return card;
-      });
-      metricsEl.replaceChildren(...nodes);
+      metrics.replaceChildren(...kpis.map(([label, value, tone]) => {
+        const item = createEl(doc, "div", tone ? "kpi-card " + tone : "kpi-card");
+        item.appendChild(createEl(doc, "div", "kpi-label", label));
+        item.appendChild(createEl(doc, "div", "kpi-value", value ?? "—"));
+        return item;
+      }));
     }
-
-    if (capsulesEl) {
-      if (caps.length === 0) {
-        capsulesEl.replaceChildren(createEl(doc, "div", "mini-card-meta", "当前无授权可见记忆舱"));
-      } else {
-        const cards = caps.map((c) => {
-          const card = createEl(doc, "div", typeof onSelectCapsule === "function" ? "mini-card is-clickable" : "mini-card");
-          card.appendChild(createEl(doc, "div", "mini-card-title", c.capsule_id));
-          card.appendChild(createEl(doc, "div", "mini-card-meta", "Rigor=" + c.rigor_profile + " · 状态=" + c.capsule_status));
-          card.appendChild(
-            createEl(doc, "div", "mini-card-meta", "活跃 " + c.active_count + " · 候选 " + c.candidate_count + " · 总计 " + c.total_visible_count)
-          );
-          if (typeof onSelectCapsule === "function") {
-            card.addEventListener("click", () => onSelectCapsule(String(c.capsule_id)));
-          }
-          return card;
-        });
-        capsulesEl.replaceChildren(...cards);
-      }
-    }
-
-    renderZoneBars(doc, counts.by_zone || {});
-    renderSidebarCapsules(doc, caps, onSelectCapsule);
+    renderZones(doc, counts.by_zone || {});
+    renderCapsules(doc, caps, onSelectCapsule);
   }
 
   function updateSidebarDoctorCard(doc, stateClass, title, meta) {
@@ -281,16 +310,22 @@
     const checksEl = doc.getElementById("doctor-checks-grid");
     const findingsEl = doc.getElementById("doctor-findings-list");
 
-    if (!doctor || doctorAccess === "forbidden_scoped_caller") {
-      if (summaryEl) summaryEl.replaceChildren(createEl(doc, "span", "badge badge-warn", "权限受限"));
+    const details = doc.getElementById("doctor-details");
+    const restricted = doctorAccess === "forbidden_scoped_caller";
+    const available = doctorAccess === "granted" && doctor && Array.isArray(doctor.findings)
+      && typeof doctor.healthy === "boolean" && Number.isInteger(doctor.error_count)
+      && Number.isInteger(doctor.warning_count);
+    if (details) details.hidden = !available;
+    if (!available) {
+      const title = restricted ? "体检权限受限" : "暂无体检结果";
+      if (summaryEl) summaryEl.replaceChildren();
       if (restrictedEl) {
         restrictedEl.hidden = false;
-        restrictedEl.textContent =
-          "受限范围调用方无权读取全仓 Memory Doctor 体检报告（需 '*' 全仓 ACL）；当前仅展示已授权记忆舱与收件箱。";
+        restrictedEl.textContent = restricted ? "当前身份无权查看全仓体检报告。" : "尚未取得体检报告，请刷新总览。";
       }
       if (checksEl) checksEl.replaceChildren();
       if (findingsEl) findingsEl.replaceChildren();
-      updateSidebarDoctorCard(doc, "is-warn", "权限受限", "需全仓 '*' ACL 读取体检");
+      updateSidebarDoctorCard(doc, "is-idle", title, "");
       return;
     }
 
@@ -298,50 +333,36 @@
       restrictedEl.hidden = true;
       restrictedEl.textContent = "";
     }
-
-    const findings = Array.isArray(doctor.findings) ? doctor.findings : [];
-    const byCheck = {};
-    for (const f of findings) {
-      const k = String(f.check || "unknown");
-      byCheck[k] = (byCheck[k] || 0) + 1;
+    const findings = [...doctor.findings].sort((a, b) => Number(a.severity === "warning") - Number(b.severity === "warning"));
+    const byCheck = new Map();
+    for (const finding of findings) {
+      byCheck.set(finding.check, (byCheck.get(finding.check) || 0) + 1);
     }
 
+    const tone = doctor.error_count ? "err" : doctor.warning_count ? "warn" : "ok";
+    const label = doctor.error_count ? "发现异常" : doctor.warning_count ? "有待关注项" :
+      doctor.healthy ? "体检正常" : "请检查报告";
+    const counts = doctor.error_count + " 项错误 · " + doctor.warning_count + " 项告警";
     if (summaryEl) {
-      const statusText = doctor.healthy
-        ? "健康 · 0 错误 / 0 告警"
-        : "发现异常 · " + doctor.error_count + " 错误 / " + doctor.warning_count + " 告警";
-      const pill = createEl(doc, "span", doctor.healthy ? "badge badge-ok" : "badge badge-err", statusText);
-      const meta = createEl(
-        doc,
-        "span",
-        "section-hint",
-        " · Schema v" + doctor.schema_user_version + " · 扫描 " + doctor.nodes_scanned + " 节点"
-      );
-      summaryEl.replaceChildren(pill, meta);
+      const result = createEl(doc, "div", "doctor-result is-" + tone);
+      result.appendChild(createEl(doc, "strong", "", label));
+      result.appendChild(createEl(doc, "span", "", counts));
+      const meta = "扫描 " + doctor.nodes_scanned + " 个节点 · Schema v" + doctor.schema_user_version;
+      summaryEl.replaceChildren(result, createEl(doc, "span", "section-hint", meta));
     }
-
-    if (doctor.healthy) {
-      updateSidebarDoctorCard(doc, "is-ok", "体检健康 PASS", "0 错误 · 扫描 " + doctor.nodes_scanned + " 节点");
-    } else {
-      const cls = Number(doctor.error_count || 0) > 0 ? "is-err" : "is-warn";
-      updateSidebarDoctorCard(
-        doc,
-        cls,
-        "检测到 " + doctor.error_count + " 项错误",
-        doctor.warning_count + " 项告警 · 请查看右侧体检"
-      );
-    }
+    updateSidebarDoctorCard(doc, "is-" + tone, label, tone === "ok" ? "" : counts);
 
     if (checksEl) {
       const cards = DOCTOR_CHECKS.map((chk) => {
-        const hitCount = byCheck[chk.code] || 0;
+        const hitCount = byCheck.get(chk.code) || 0;
+        const hasError = findings.some(f => f.check === chk.code && f.severity !== "warning");
         const card = createEl(doc, "div", "mini-card");
         card.appendChild(createEl(doc, "div", "mini-card-title", chk.label));
         const badge = createEl(
           doc,
           "span",
-          hitCount === 0 ? "badge badge-ok" : "badge badge-err",
-          hitCount === 0 ? "PASS (0)" : "异常 (" + hitCount + ")"
+          hitCount === 0 ? "badge badge-ok" : hasError ? "badge badge-err" : "badge badge-warn",
+          hitCount === 0 ? "正常" : (hasError ? "异常 " : "告警 ") + hitCount
         );
         const meta = createEl(doc, "div", "mini-card-meta");
         meta.appendChild(badge);
@@ -354,9 +375,7 @@
 
     if (findingsEl) {
       if (findings.length === 0) {
-        findingsEl.replaceChildren(
-          createEl(doc, "div", "mini-card-meta", "Memory Doctor 6 项体检全部通过，未发现数据漂移或异常。")
-        );
+        findingsEl.replaceChildren();
       } else {
         const rows = findings.map((f) => {
           const isWarn = String(f.severity) === "warning";
@@ -385,7 +404,11 @@
       box.appendChild(createEl(doc, "div", "mini-card-meta", emptyText));
       return box;
     }
-    box.appendChild(createEl(doc, "div", "compare-title", nodeObj.title || nodeObj.public_alias || nodeObj.id));
+    if (nodeObj.locked || nodeObj.privacy_level === "vault_secret") {
+      box.appendChild(createEl(doc, "div", "compare-title", nodeObj.public_alias || "[LOCKED SECRET]"));
+      return box;
+    }
+    box.appendChild(createEl(doc, "div", "compare-title", nodeObj.title || nodeObj.id));
     box.appendChild(createEl(doc, "div", "compare-body", nodeObj.content || ""));
     const badges = Array.isArray(nodeObj.badges) ? nodeObj.badges.join(" ") : "";
     box.appendChild(
@@ -396,6 +419,8 @@
         "ID=" + nodeObj.id + " · 状态=" + nodeObj.effective_status + (badges ? " · " + badges : "")
       )
     );
+    const jump = memoryLink(doc, nodeObj);
+    if (jump) box.appendChild(jump);
     return box;
   }
 
@@ -404,20 +429,29 @@
     const countEl = doc.getElementById("inbox-count");
     const items = Array.isArray(inboxData && inboxData.items) ? inboxData.items : [];
     if (countEl) {
+      countEl.hidden = !items.length;
       countEl.className = items.length > 0 ? "count-pill has-pending" : "count-pill";
       countEl.textContent = String(items.length);
     }
     if (!listEl) return;
 
     if (items.length === 0) {
-      listEl.replaceChildren(createEl(doc, "div", "mini-card-meta", "当前待审收件箱已清空，无待裁决冲突或候选规则。"));
+      listEl.replaceChildren(createEl(doc, "div", "mini-card-meta", "当前没有待审核的冲突或候选。"));
       return;
     }
 
     const cards = items.map((item) => {
-      const card = createEl(doc, "article", "review-card");
+      const card = createEl(doc, "details", "review-card");
       card.setAttribute("data-review-id", String(item.review_id));
 
+      const summary = createEl(doc, "summary", "review-summary");
+      const candidate = item.candidate_node;
+      const title = candidate?.locked || candidate?.privacy_level === "vault_secret"
+        ? candidate.public_alias || "[LOCKED SECRET]"
+        : candidate?.title || item.review_id;
+      summary.appendChild(createEl(doc, "span", "review-title", title));
+      summary.appendChild(createEl(doc, "small", "", [item.capsule_id, item.entity_ref].filter(Boolean).join(" · ")));
+      card.appendChild(summary);
       const hdr = createEl(doc, "div", "review-header");
       hdr.appendChild(
         createEl(
@@ -439,11 +473,15 @@
       const canConvert = item.scope !== "core_self" && Boolean(item.slot_key);
       const ctxInput = createEl(doc, "input");
       ctxInput.setAttribute("type", "text");
+      ctxInput.setAttribute("autocomplete", "off");
+      ctxInput.setAttribute("aria-label", "特例 context_id");
       ctxInput.setAttribute("placeholder", "特例 context_id（如 ctx:hotfix_01）");
       if (!canConvert) ctxInput.hidden = true;
 
       const reasonInput = createEl(doc, "input");
       reasonInput.setAttribute("type", "text");
+      reasonInput.setAttribute("autocomplete", "off");
+      reasonInput.setAttribute("aria-label", "审批备注（可选）");
       reasonInput.setAttribute("placeholder", "可选审批备注");
 
       const btnApprove = createEl(doc, "button", "btn btn-approve", "批准覆盖");
@@ -475,8 +513,15 @@
         }
       });
 
-      controls.appendChild(reasonInput);
-      controls.appendChild(ctxInput);
+      const reasonLabel = createEl(doc, "label", "field-group");
+      reasonLabel.appendChild(createEl(doc, "span", "field-label", "审批备注（可选）"));
+      reasonLabel.appendChild(reasonInput);
+      const ctxLabel = createEl(doc, "label", "field-group");
+      ctxLabel.hidden = !canConvert;
+      ctxLabel.appendChild(createEl(doc, "span", "field-label", "转为单次特例时必填"));
+      ctxLabel.appendChild(ctxInput);
+      controls.appendChild(reasonLabel);
+      controls.appendChild(ctxLabel);
       controls.appendChild(btnApprove);
       controls.appendChild(btnConvert);
       controls.appendChild(btnReject);
@@ -487,136 +532,163 @@
     listEl.replaceChildren(...cards);
   }
 
-  async function apiRequest(fetchImpl, baseUrl, token, method, path, bodyObj) {
+  async function apiRequest(fetchImpl, baseUrl, token, method, path, bodyObj, signal) {
     if (!token) throw new Error("请先输入本地会话 Bearer Token。");
     const url = buildApiUrl(baseUrl, path);
     const headers = { Authorization: "Bearer " + token };
-    const init = { method, headers };
+    const init = { method, headers, signal, cache: "no-store", redirect: "error", credentials: "omit" };
     if (bodyObj !== undefined) {
       assertNoForbiddenFields(bodyObj);
       headers["Content-Type"] = "application/json";
       init.body = JSON.stringify(bodyObj);
     }
-    const resp = await fetchImpl(url, init);
-    const data = await resp.json().catch(() => ({}));
-    if (!resp.ok) {
-      const code = data && data.error ? String(data.error) : "http_" + resp.status;
-      throw new Error("请求被拒绝（HTTP " + resp.status + " · " + code + "）");
+    let resp;
+    try {
+      resp = await fetchImpl(url, init);
+    } catch (err) {
+      if (err.name === "AbortError") throw err;
+      const error = new Error("无法连接本地 API，请检查地址、端口和服务状态。");
+      error.code = "NETWORK";
+      throw error;
     }
+    if (!resp.ok) {
+      const description = resp.status === 403 ? "无权执行此操作" : "本地请求失败";
+      const error = new Error(description + "（HTTP " + resp.status + "）");
+      error.status = resp.status;
+      throw error;
+    }
+    const data = await resp.json().catch(() => null);
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("本地 API 响应格式异常。");
     return data;
   }
 
-  function wireBrowserApp() {
-    if (typeof document === "undefined" || typeof window === "undefined") return;
-    const tokenSession = createTokenSession();
-    const themeCtrl = createThemeController(document);
-    themeCtrl.set("dark");
-
-    const apiInput = document.getElementById("api-base-input");
-    const tokenInput = document.getElementById("token-input");
-    const statusEl = document.getElementById("status-banner");
-    const authForm = document.getElementById("auth-form");
-    const clearBtn = document.getElementById("clear-token-btn");
-    const refreshBtn = document.getElementById("refresh-inbox-btn");
-    const themeBtn = document.getElementById("theme-toggle-btn");
-
-    if (apiInput && !apiInput.value) {
-      apiInput.value = resolveDefaultApiBase(window.location);
+  function validateOverview(overview, inbox) {
+    const counts = overview.counts;
+    const totals = ["total_visible_nodes", "pending_reviews_count", "immune_count",
+      "non_immune_count", "locked_secret_stubs_count"];
+    const valid = (value) => Number.isSafeInteger(value) && value >= 0;
+    if (!overview.profile_id || !Array.isArray(overview.capsules) || !Array.isArray(inbox.items)
+        || !totals.every((key) => valid(counts?.[key]))
+        || !Object.keys(ZONE_LABELS).every((zone) => valid(counts.by_zone?.[zone]))) {
+      throw new Error("总览或审核数据不完整，请检查 API 服务。");
     }
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => themeCtrl.toggle());
-    }
+  }
 
-    const tabs = document.querySelectorAll(".nav-tab[data-view]");
-    const panels = document.querySelectorAll(".view-panel[data-panel]");
-    function activateView(target) {
-      tabs.forEach((t) => {
-        const active = t.getAttribute("data-view") === target;
-        t.classList.toggle("is-active", active);
-        t.setAttribute("aria-selected", active ? "true" : "false");
-      });
-      panels.forEach((p) => {
-        const active = p.getAttribute("data-panel") === target;
-        p.hidden = !active;
-        p.classList.toggle("is-active", active);
-      });
-    }
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => activateView(tab.getAttribute("data-view")));
-    });
+  function mount(request, report, selectCapsule) {
+    const byId = (id) => document.getElementById(id);
+    const refreshBtn = byId("refresh-inbox-btn");
+    let revision = 0;
+    let deferredDoctor = false;
 
-    const setStatus = (msg) => {
-      if (statusEl) statusEl.textContent = String(msg);
-    };
-    const handleSelectCapsule = (capsuleId) => {
-      activateView("explorer");
-      window.dispatchEvent(new CustomEvent("synapse:select-capsule", { detail: { capsuleId } }));
-    };
-
-    async function refreshView1() {
-      const token = tokenSession.get();
-      const base = apiInput && apiInput.value ? apiInput.value : DEFAULT_API_BASE;
-      setStatus("正在从本地安全 API 拉取总览、体检与待审队列...");
+    // The overview can also scan the entire vault. Keep the same authenticated
+    // handshake, but do not put that disk scan on the path to the first frame.
+    async function refresh({deferDoctor = false} = {}) {
+      const current = ++revision;
+      byId("doctor-report").removeAttribute("aria-busy");
+      refreshBtn.disabled = true;
       try {
         const [overview, inbox] = await Promise.all([
-          apiRequest(window.fetch.bind(window), base, token, "GET", "/v1/explorer/overview"),
-          apiRequest(window.fetch.bind(window), base, token, "GET", "/v1/explorer/inbox"),
+          request("GET", "/v1/explorer/overview" + (deferDoctor ? "?include_doctor=false" : "")),
+          request("GET", "/v1/explorer/inbox"),
         ]);
-        renderDashboard(document, overview, handleSelectCapsule);
+        if (current !== revision) return;
+        validateOverview(overview, inbox);
+        renderDashboard(document, overview, selectCapsule);
         renderDoctor(document, overview.doctor, overview.doctor_access);
-        renderInbox(document, inbox, handleAdjudicate);
-        setStatus("已同步本地记忆仓状态（" + String(overview.generated_at || "") + "）");
-      } catch (err) {
-        setStatus(err instanceof Error ? err.message : "加载失败");
-      }
-    }
-
-    async function handleAdjudicate(reviewId, opts) {
-      const token = tokenSession.get();
-      const base = apiInput && apiInput.value ? apiInput.value : DEFAULT_API_BASE;
-      try {
-        const payload = buildAdjudicatePayload(opts);
-        const res = await apiRequest(
-          window.fetch.bind(window),
-          base,
-          token,
-          "POST",
-          "/v1/explorer/inbox/" + encodeURIComponent(reviewId) + "/adjudicate",
-          payload
-        );
-        setStatus("审批已完成：" + String(res.decision) + "（单号 " + String(res.review_id) + "）");
-        await refreshView1();
-      } catch (err) {
-        setStatus(err instanceof Error ? err.message : "审批操作失败");
-      }
-    }
-
-    if (authForm) {
-      authForm.addEventListener("submit", (ev) => {
-        ev.preventDefault();
-        tokenSession.set(tokenInput ? tokenInput.value : "");
-        refreshView1();
-      });
-    }
-    if (clearBtn) {
-      clearBtn.addEventListener("click", () => {
-        tokenSession.clear();
-        if (tokenInput) tokenInput.value = "";
-        const badgeEl = document.getElementById("caller-badge");
-        if (badgeEl) {
-          badgeEl.className = "badge badge-neutral";
-          badgeEl.textContent = "未连接";
+        deferredDoctor = overview.doctor_access === "skipped";
+        if (deferredDoctor) {
+          byId("doctor-restricted-banner").textContent = "打开总览时将自动检查记忆库。";
+          updateSidebarDoctorCard(document, "is-idle", "尚未体检", "");
         }
-        const railCaps = document.getElementById("sidebar-capsules");
-        if (railCaps) railCaps.replaceChildren(createEl(document, "div", "rail-empty", "连接后展示已授权记忆舱"));
-        updateSidebarDoctorCard(document, "is-idle", "等待体检同步", "连接后自动执行 6 项白盒核验");
-        setStatus("已清除内存会话 Token");
-      });
+        renderInbox(document, inbox, adjudicate);
+        const choices = overview.capsules.map(({ capsule_id }) => {
+          const option = document.createElement("option");
+          option.value = capsule_id;
+          return option;
+        });
+        byId("explorer-capsule-options").replaceChildren(...choices);
+        const date = new Date(overview.generated_at);
+        const when = Number.isFinite(date.getTime()) ? date.toLocaleString("zh-CN", { hour12: false }) : "";
+        report("上次同步 " + when);
+      } finally {
+        if (current === revision) refreshBtn.disabled = false;
+      }
     }
-    if (refreshBtn) refreshBtn.addEventListener("click", () => refreshView1());
+
+    async function inspectOnDemand() {
+      if (!deferredDoctor || refreshBtn.disabled) return;
+      deferredDoctor = false;
+      const current = revision;
+      const reportBox = byId("doctor-report");
+      reportBox.setAttribute("aria-busy","true");
+      byId("doctor-restricted-banner").textContent = "正在检查记忆库，数据较多时需要稍等。";
+      updateSidebarDoctorCard(document, "is-idle", "正在体检", "");
+      refreshBtn.disabled = true;
+      try {
+        // The aggregate endpoint returns the actual permission state for
+        // scoped callers without attempting a privileged doctor request.
+        const result = await request("GET", "/v1/explorer/overview");
+        if (current !== revision) return;
+        renderDoctor(document, result.doctor, result.doctor_access);
+        const details = byId("doctor-details");
+        details.open = !details.hidden && byId("view-inbox").dataset.focus === "doctor-heading";
+      } catch {
+        if (current !== revision) return;
+        renderDoctor(document, null, "unavailable");
+        deferredDoctor = true;
+      } finally {
+        if (current === revision) {
+          refreshBtn.disabled = false;
+          reportBox.removeAttribute("aria-busy");
+        }
+      }
+    }
+
+    async function adjudicate(reviewId, opts) {
+      try {
+        await request("POST", "/v1/explorer/inbox/" + encodeURIComponent(reviewId) + "/adjudicate",
+          buildAdjudicatePayload(opts));
+        try {
+          await refresh();
+          report("审核完成，已更新总览。");
+        } catch (err) {
+          if (err.name !== "AbortError") report("裁决已提交，总览刷新失败，请重新刷新。", true);
+        }
+      } catch (err) {
+        if (err.name !== "AbortError") report(err.message, true);
+      }
+    }
+
+    function clear() {
+      revision++;
+      deferredDoctor = false;
+      byId("doctor-report").removeAttribute("aria-busy");
+      refreshBtn.disabled = false;
+      for (const id of ["dashboard-metrics", "capsule-grid", "zone-breakdown", "doctor-summary",
+        "doctor-checks-grid", "doctor-findings-list", "doctor-restricted-banner", "inbox-list",
+        "inbox-count", "explorer-capsule-options"]) byId(id).replaceChildren();
+      byId("inbox-count").hidden = true;
+      byId("doctor-details").open = false;
+      byId("doctor-restricted-banner").hidden = true;
+      byId("caller-badge").className = "badge badge-neutral";
+      byId("caller-badge").textContent = "未连接";
+      byId("sidebar-capsules").replaceChildren(createEl(document, "div", "rail-empty", "连接后显示可见胶囊"));
+      updateSidebarDoctorCard(document, "is-idle", "尚未体检", "");
+    }
+
+    refreshBtn.addEventListener("click", () => {
+      report("正在刷新总览…");
+      refresh().catch((err) => {
+        if (err.name !== "AbortError") report("未能更新，仍显示上次结果。" + err.message, true);
+      });
+    });
+    return { refresh, inspectOnDemand, clear };
   }
 
   const exportsObj = {
+    mount,
+    memoryLink,
+    validateOverview,
     DEFAULT_API_BASE,
     DOCTOR_CHECKS,
     FORBIDDEN_PRIVILEGE_FIELDS,
@@ -638,12 +710,5 @@
     module.exports = exportsObj;
   } else {
     globalScope.SynapseInboxUI = exportsObj;
-    if (typeof document !== "undefined") {
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", wireBrowserApp);
-      } else {
-        wireBrowserApp();
-      }
-    }
   }
 })(typeof globalThis !== "undefined" ? globalThis : window);

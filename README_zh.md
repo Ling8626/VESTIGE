@@ -6,6 +6,7 @@
 [English](./README.md) | **简体中文**
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
+[![Release](https://img.shields.io/badge/Release-v2.2.0-a78bfa.svg)](https://github.com/Ling8626/VESTIGE/releases/tag/v2.2.0)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)](./pyproject.toml)
 [![Schema](https://img.shields.io/badge/Schema-v2.1.2-22c55e.svg)](./docs/ARCHITECTURE_v2.1.md)
 
@@ -22,7 +23,7 @@
 - **六大认知区与三挡严谨度治理**：内置 `working` / `episodic` / `factual` / `preference` / `summary` / `procedural` 六大认知区与 `strict` / `balanced` / `fluid` 三挡 `Rigor`，支持 `Core Self` 晋升门禁、`Entity Sandbox` 实体隔离、槽位冲突路由、人工审批收件箱与追加式回滚。
 - **不可变版本链与崩溃自愈**：永不原地覆盖历史节点（`supersedes` / `reverted_from`），全局严格遵循 `VaultFileLock -> SQLite BEGIN IMMEDIATE` 锁序，`TransactionalStore.open()` 启动自动崩溃恢复，并内置只读六项白盒体检工具 `Memory Doctor`。
 - **纵深安全与接口同权**：`vault_secret` 采用逐记录 HKDF-SHA256 + AES-256-GCM 信封加密（严禁进入 FTS5、向量索引、HTTP 与 MCP）；内置凭据防火墙阻断明文密钥落盘；服务端 `CallerGuard` 在 **Python SDK**、**本地 REST API**、**Explorer API** 与 **MCP Server（8 项工具）** 间强制 100% 同权。
-- **零外部 CDN 双主题三栏 Web Explorer**：纯静态 HTML/CSS/Vanilla JS 实现，支持深/浅双主题纯内存切换、首页仪表盘 + 冲突审批 + 六项体检、六区档案卡 + 实体版本时间线、局部 1～2 跳探照灯星图 + `+N 天` 只读 ACT-R 遗忘推演——零外部 CDN、零 `.innerHTML`、零 `localStorage`。
+- **零外部 CDN 三维记忆星海与双向工作台（`v2.2.0`）**：纯本地 HTML/CSS/Vanilla JS + WebGL 2 程序化着色器实现——连接后默认进入可交互三维星海（程序化星云、环绕/自由飞行、UTC 创建时间滑块与密度直方图、`⌘K` 全局搜索、自动画质调节与 WebGL 丢失自动降级），并支持与双主题工作台（首页总览 + 冲突审核 + 六项体检、六区档案 + 版本时间线、二维关系图谱 + `+N 天` 只读 ACT-R 遗忘模拟）一键双向跳转——零外部 CDN、零 `.innerHTML`、零 `localStorage`。
 
 ---
 
@@ -35,7 +36,7 @@ flowchart TB
         SDK["Python Native SDK (MemoryOS)"]
         REST["本地回环 REST & Explorer API (127.0.0.1)"]
         MCP["标准 stdio MCP Server (8 项原语)"]
-        UI["零 CDN 白盒 Web Explorer (三视图 · 双主题)"]
+        UI["零 CDN 三维记忆星海与双向工作台 (WebGL 2 · 双主题)"]
     end
 
     subgraph Kernel["认知治理与检索内核"]
@@ -127,7 +128,7 @@ synapse-explorer \
 python3 -m http.server 8766 --bind 127.0.0.1 --directory web_explorer
 ```
 
-浏览器打开 `http://127.0.0.1:8766/`，输入 `owner_human` 会话 Token（仅存内存）点击「连接并刷新」即可使用。
+浏览器打开 `http://127.0.0.1:8766/`，输入 `owner_human` 会话 Token（仅存内存）点击「连接」即可进入三维记忆星海，并可随时切入工作台。
 
 ### 5. 接入 MCP 客户端
 
@@ -147,6 +148,7 @@ python3 -m http.server 8766 --bind 127.0.0.1 --directory web_explorer
 | **万级规模压测（`N = 10,000`）** | 5 记忆舱 10,000 份真实 Markdown 节点（`test_scale_perf.py`） | `rebuild-index` ~23.5–26.5 s；`doctor` ~16–18.5 s（`0` 错误）；FTS5 词法 P95 `< 3 ms`；1～2 跳星图 P95 `~5 ms`；峰值 RSS ~124–144 MiB |
 | **Eval-6 混合检索（`bge-m3-onnx-int8-v1`）** | 252 隔离节点、88 正/44 负/19 近似型号查询，1024 维 int8 ONNX（~542 MiB，**默认推荐模型**） | 锁定 `FPR_neg = 0.0000`、`near_model_hybrid_fpr = 0.0000`；原始排序 `Recall@5 = 0.9432`、中英跨语种 `1.0000 (18/18)`；混合 P95 **`34.86 ms`** |
 | **Eval-6 混合检索（`multilingual-e5-small-onnx-int8-v1`）** | 同隔离语料，384 维 int8 ONNX（~113 MiB，低内存热切换备选） | 原始排序 `Recall@5 = 0.7727`；混合 P95 **`18.56 ms`** |
+| **三维 WebGL 2 记忆星海（`v2.2.0`）** | 无头 Chrome + ANGLE Metal，`0`～`10,000` 颗记忆星辰，`1440 × 900` 自动画质 | 持续约 `60 FPS`（帧间隔 P95 `17.0–18.4 ms`），万条库首入星海 `0.23 s` / 全量 8,580 条分页读完 `7.08 s`，销毁后跟踪 WebGL 对象归零 |
 | **多宿主并发与跨代向量重刷** | `spawn` 多进程并发写入 + `384d <-> 1024d` 无损重刷（`test_multi_agent_and_migration.py`） | `0` 死锁、`0` SIGBUS、**全部权威文件 SHA-256 100% 零变动** |
 
 *说明：Git 仓库不包含大模型 ONNX 权重文件。如需启用本地神经向量召回，请将量化 ONNX 模型置于 `~/.cache/synapse_models/<model_gen_id>/`；未下载向量模型时，FTS5 词法检索、图扩散、治理、加密与 Web Explorer 仍可开箱即用。*

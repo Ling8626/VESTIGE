@@ -21,7 +21,7 @@ from synapse_core.config import (
     VaultPathGuard,
 )
 
-__version__ = "2.1.2"
+__version__ = "2.2.0"
 ARCHITECTURE_VERSION = "2.1.2"
 SCHEMA_VERSION = "2.1.2"
 

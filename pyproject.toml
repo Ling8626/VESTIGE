@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "synapse-core"
-version = "2.1.2"
-description = "VESTIGE (Synapse-Core v2.1.2) — What remains of who we were. Local-first, model-agnostic lifelong cognitive memory kernel."
+version = "2.2.0"
+description = "VESTIGE (Synapse-Core Engine) — What remains of who we were. Local-first, model-agnostic lifelong cognitive memory kernel with 3D WebGL 2 Memory Universe."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="trail" x1="10" y1="8" x2="46" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1EEFF"/>
+      <stop offset=".53" stop-color="#C2B1FA"/>
+      <stop offset="1" stop-color="#91BEFF"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#trail)" d="M3 10h10.3L32 48.2l12.1-25.5 4.8 2.4L32.2 59h-2z"/>
+  <path d="M6 43C16 30 33 32 46 19" stroke="url(#trail)" stroke-width="3.6" stroke-linecap="round"/>
+  <path fill="#F8DCAE" d="M51 2c1.8 9.4 2.8 10.3 12 12-9.2 1.7-10.2 2.6-12 12-1.8-9.4-2.8-10.3-12-12C48.2 12.3 49.2 11.4 51 2Z"/>
+</svg>

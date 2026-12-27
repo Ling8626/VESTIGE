@@ -6,6 +6,7 @@
 **English** | [简体中文](./README_zh.md)
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
+[![Release](https://img.shields.io/badge/Release-v2.2.0-a78bfa.svg)](https://github.com/Ling8626/VESTIGE/releases/tag/v2.2.0)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)](./pyproject.toml)
 [![Schema](https://img.shields.io/badge/Schema-v2.1.2-22c55e.svg)](./docs/ARCHITECTURE_v2.1.md)
 
@@ -22,7 +23,7 @@ Most AI memory tools trap your personal knowledge inside proprietary cloud vecto
 - **Cognitive Governance & Rigor**: Organizes memory across **6 Cognitive Zones** (`working`, `episodic`, `factual`, `preference`, `summary`, `procedural`) and **3 Rigor Profiles** (`strict`, `balanced`, `fluid`), with `Core Self` promotion gates, `Entity Sandbox` isolation, conflict routing, review inbox approvals, and append-only rollback.
 - **Immutable Version Chains & Crash Safety**: Never overwrites historical memory in place (`supersedes` / `reverted_from`), coordinates cross-process access via `VaultFileLock -> SQLite BEGIN IMMEDIATE`, runs automatic startup crash recovery on `TransactionalStore.open()`, and verifies health via a read-only 6-point `Memory Doctor`.
 - **Defense-in-Depth Security**: Per-record HKDF-SHA256 + AES-256-GCM envelope encryption for `vault_secret` records (excluded from FTS5, vectors, HTTP, and MCP), Credential Firewall against plaintext secrets, and server-side `CallerGuard` enforcing 100% ACL parity across **Python SDK**, **REST API**, **Explorer API**, and **MCP Server (8 tools)**.
-- **Zero-CDN Self-Contained Web Explorer**: Pure HTML/CSS/Vanilla JS dual-theme (dark/light) 3-column workbench with Dashboard + Conflict Inbox + 6-point Doctor, Six-Zone Archive + Entity Timeline, and Local Ego-Graph + read-only `+N days` ACT-R forgetting simulation—zero external CDNs, zero `.innerHTML`, zero `localStorage`.
+- **Zero-CDN 3D Memory Universe & Bidirectional Web Explorer (`v2.2.0`)**: Pure HTML/CSS/Vanilla JS + local WebGL 2 shaders (`web_explorer/`)—explore authorized active memories as an interactive 3D starfield with procedural nebula, Orbit/Free-Flight controls, UTC creation-time scrubber & playback, `⌘K` search, adaptive quality + automatic WebGL fallback, and one-click bidirectional jumps into the dual-theme (dark/light) Workbench (Dashboard + Conflict Inbox + 6-point Doctor, Six-Zone Archive + Entity Timeline, 2D Ego-Graph + read-only `+N days` ACT-R decay simulator)—zero external CDNs, zero `.innerHTML`, zero `localStorage`.
 
 ---
 
@@ -35,7 +36,7 @@ flowchart TB
         SDK["Python SDK (MemoryOS)"]
         REST["Loopback REST & Explorer API (127.0.0.1)"]
         MCP["Standard stdio MCP Server (8 Tools)"]
-        UI["Zero-CDN Web Explorer (3 Views, Dark/Light)"]
+        UI["Zero-CDN 3D Memory Universe & Workbench (WebGL 2, Dark/Light)"]
     end
 
     subgraph Kernel["Cognitive Governance & Retrieval"]
@@ -127,7 +128,7 @@ Terminal 2 — Static UI (`127.0.0.1:8766`):
 python3 -m http.server 8766 --bind 127.0.0.1 --directory web_explorer
 ```
 
-Open `http://127.0.0.1:8766/`, enter your `owner_human` Bearer token in memory, and click **Connect & Refresh**.
+Open `http://127.0.0.1:8766/`, enter your `owner_human` Bearer token in memory, and click **Connect** to enter the 3D Memory Universe (or switch seamlessly to the Workbench).
 
 ### 5. Connect an MCP Host
 
@@ -147,6 +148,7 @@ All figures below were empirically measured on **Apple M1 Pro (10-core, 16 GiB R
 | **Scale Stress (`N = 10,000`)** | 10,000 real Markdown nodes across 5 capsules (`test_scale_perf.py`) | `rebuild-index` ~23.5–26.5 s; `doctor` ~16–18.5 s (`0` errors); FTS5 lexical P95 `< 3 ms`; 1–2 hop Ego-Graph P95 `~5 ms`; Peak RSS ~124–144 MiB |
 | **Eval-6 Hybrid IR (`bge-m3-onnx-int8-v1`)** | 252 isolated nodes, 88 pos / 44 neg / 19 near-model queries, 1024-dim int8 ONNX (~542 MiB, **default D-4 model**) | Locked `FPR_neg = 0.0000`, `near_model_hybrid_fpr = 0.0000`; raw ranking `Recall@5 = 0.9432`, ZH-EN cross-lingual `1.0000 (18/18)`; Hybrid P95 **`34.86 ms`** |
 | **Eval-6 Hybrid IR (`multilingual-e5-small-onnx-int8-v1`)** | Same isolated corpus, 384-dim int8 ONNX (~113 MiB, low-memory hot-swap alternative) | Raw ranking `Recall@5 = 0.7727`; Hybrid P95 **`18.56 ms`** |
+| **3D WebGL 2 Memory Universe (`v2.2.0`)** | Chrome headless + ANGLE Metal on synthetic vaults (`0` to `10,000` stars, `1440 × 900`, Auto quality) | ~60 FPS (`P95` frame interval `17.0–18.4 ms`), `0.23 s` to first visible starfield / `7.08 s` full 8,580 active nodes paginated load, `0` unfreed tracked GL objects on dispose |
 | **Multi-Process & Vector Migration** | `spawn` multi-writer concurrency + `384d <-> 1024d` lossless re-embedding (`test_multi_agent_and_migration.py`) | `0` deadlocks, `0` SIGBUS, **100% authoritative SHA-256 unchanged** |
 
 *Note: Offline ONNX model weights are not bundled in Git. Place local quantized ONNX models under `~/.cache/synapse_models/<model_gen_id>/` when enabling neural vector retrieval; lexical FTS5, graph, governance, crypto, and Explorer work out of the box without neural weights.*

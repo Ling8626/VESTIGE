@@ -1,0 +1,100 @@
+/* VESTIGE · shared type, geometry and interaction scales. */
+:root {
+  --sans: "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, monospace;
+  --display: "SF Pro Display", var(--sans);
+  --caption: .75rem;
+  --small: .8125rem;
+  --body: .875rem;
+  --heading: 1.0625rem;
+  --title: clamp(1.5rem, 1.9vw, 1.875rem);
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --gutter: clamp(24px, 3.7vw, 72px);
+  --rail: clamp(214px, 16vw, 260px);
+  --bar: 66px;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --pill: 999px;
+  --border: 1px solid var(--line);
+  --control: 36px;
+  --icon: 18px;
+  --focus-ring: 2px solid var(--focus);
+  --fast: 140ms;
+  --ease: cubic-bezier(.2, .7, .25, 1);
+  --motion: var(--fast) var(--ease);
+}
+
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --page: #16171e;
+  --rail-bg: #12131a;
+  --surface: #1e202a;
+  --elevated: #262935;
+  --field: #191b24;
+  --line: #ffffff16;
+  --outline: #ffffff2c;
+  --ink: #f2f2fa;
+  --secondary: #ced0df;
+  --quiet: #a4a6b9;
+  --accent: #c2b5fb;
+  --accent-ink: #241d40;
+  --accent-soft: #b8a1ff1c;
+  --focus: #d4c2ff;
+  --good: #8bdbbd;
+  --warn: #f1c989;
+  --error: #ffa69f;
+  --shadow: 0 2px 4px #06071320, 0 9px 24px #06071318;
+  --zone-working: #93c8ef;
+  --zone-episodic: #86d3c3;
+  --zone-factual: #afa1ee;
+  --zone-preference: #edbc8b;
+  --zone-summary: #da9fba;
+  --zone-procedural: #829dea;
+  --graph-bg: #10131d;
+  --graph-center: #403863;
+  --graph-near: #23435b;
+  --graph-far: #303548;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --page: #fdfdff;
+  --rail-bg: #f4f4f9;
+  --surface: #f5f5fa;
+  --elevated: #ededf5;
+  --field: #fff;
+  --line: #28243e1a;
+  --outline: #28243e3a;
+  --ink: #222331;
+  --secondary: #46495b;
+  --quiet: #626478;
+  --accent: #6552b6;
+  --accent-ink: #fff;
+  --accent-soft: #7860ca18;
+  --focus: #6748c9;
+  --good: #187359;
+  --warn: #935b15;
+  --error: #b4383d;
+  --shadow: 0 2px 4px #27234906, 0 8px 20px #27234907;
+  --zone-working: #377caa;
+  --zone-episodic: #358976;
+  --zone-factual: #806bce;
+  --zone-preference: #c38946;
+  --zone-summary: #bb678f;
+  --zone-procedural: #5571bc;
+  --graph-bg: #f4f5fa;
+  --graph-center: #ded7ff;
+  --graph-near: #d3eaf7;
+  --graph-far: #e4e7f0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --fast: 0s; }
+}

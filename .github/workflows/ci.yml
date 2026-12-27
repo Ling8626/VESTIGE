@@ -35,9 +35,9 @@ jobs:
 
       - name: Check Web Explorer JavaScript syntax
         run: |
-          node --check web_explorer/inbox.js
-          node --check web_explorer/explorer.js
-          node --check web_explorer/graph.js
+          for f in web_explorer/*.js; do
+            node --check "$f"
+          done
 
       - name: Check launcher shell script syntax
         run: |

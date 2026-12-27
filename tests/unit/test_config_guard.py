@@ -28,7 +28,7 @@ from synapse_core import (
 
 
 def test_package_import_metadata_and_no_side_effects() -> None:
-    assert synapse_core.__version__ == "2.1.2"
+    assert synapse_core.__version__ == "2.2.0"
     assert ARCHITECTURE_VERSION == "2.1.2"
     assert SCHEMA_VERSION == "2.1.2"
 

@@ -1,0 +1,114 @@
+/* The time control shares the camera shelf but never writes to the archive. */
+#sky-time.time-active { color: #e9deff; box-shadow: inset 0 0 0 1px #baa2ff85; }
+#universe.immersive #star-field:focus-visible { outline: none; }
+#sky-time-panel {
+  top: auto;
+  left: 50%;
+  bottom: calc(var(--shelf) - 10px);
+  transform: translateX(-50%);
+  width: min(680px, calc(100% - 28px));
+  padding: 13px 22px 17px;
+  background: linear-gradient(145deg,#1b1d37f5,#0d1123f7 66%);
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 9px 14px;
+  max-height: calc(100dvh - var(--shelf) - var(--space-top) - 44px);
+}
+#time-title { font-size: 15px; }
+#sky-time-panel .star-heading, #time-rule, .time-position, .time-ruler, #time-note { grid-column: 1/-1; }
+#time-rule, #time-note, .time-position { color: var(--quiet); font-size: var(--caption); }
+#time-rule { margin-top: -8px; }
+#time-note { color: #efd5a4; }
+#time-note:empty { display: none; }
+.time-position, .time-dates, .time-actions, .time-dates label, #time-play {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.time-position { justify-content: space-between; margin-top: 4px; font: 12px/1.5 var(--mono); }
+#time-instant { color: #e7deff; }
+.time-ruler { position: relative; height: 43px; margin-top: -6px; }
+#time-density { position: absolute; width: calc(100% - 14px); height: 28px; left: 7px; pointer-events: none; }
+#time-scrub {
+  position: absolute;
+  bottom: 0;
+  height: 23px;
+  accent-color: #cbb9ff;
+  cursor: pointer;
+}
+#time-scrub:disabled { cursor: default; }
+.time-dates, .time-actions { grid-row: 5; white-space: nowrap; }
+.time-dates { color: var(--quiet); font-size: var(--caption); }
+.time-dates input[type="date"] {
+  width: 127px;
+  font: 12px var(--mono);
+  padding-inline: 6px;
+  color-scheme: dark;
+}
+.time-dates input[type="date"], #time-rate { height: 34px; }
+#time-rate { width: 68px; padding-inline: 6px; font: 12px var(--mono); }
+#sky-time-panel :is(.time-dates,.time-actions) button { min-height: 34px; padding-inline: 7px; }
+#sky-time-panel #time-play { color: #201831; background: #d2c5ff; padding-inline: 11px; }
+#time-play .icon { width: 14px; height: 14px; stroke-width: 2.7; }
+#time-play[aria-pressed="false"] .pause-symbol, #time-play[aria-pressed="true"] .play-symbol { display: none; }
+#time-now { color: var(--accent); }
+#universe:has(#sky-time-panel:not([hidden])) #sky-progress { display: none; }
+#sky-intro {
+  position: absolute;
+  text-align: center;
+  pointer-events: none;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%,580px);
+  text-shadow: 0 1px 12px #030612, 0 0 26px #090817;
+  color: #e3dfff;
+  bottom: 14%;
+  font: italic 21px/1.65 Georgia,serif;
+}
+#sky-intro p { animation: arrival-caption 2850ms ease both; }
+#sky-skip {
+  pointer-events: auto;
+  min-width: 66px;
+  min-height: 32px;
+  font: 12px var(--sans);
+  border-radius: 20px;
+  color: var(--secondary);
+  background: #0b0d204d;
+}
+#sky-skip:hover { background: #232337; }
+.entering #star-field { animation: space-light 1850ms ease both; }
+.entering #sky-labels { animation: space-light 900ms 1500ms both; }
+@keyframes arrival-caption { 0%,100% { opacity: 0; } 30%,66% { opacity: .91; } }
+@keyframes space-light { from { opacity: 0; } to { opacity: 1; } }
+.about-emblem { flex: none; display: flex; align-items: center; }
+.about-emblem img { display: block; }
+.about-meta { display: grid; gap: 3px; }
+.about-tagline { font: italic 13.5px/1.6 Georgia,serif; color: var(--secondary); }
+@media (max-width: 740px) {
+  #sky-time-panel { grid-template-columns: minmax(0,1fr); padding: 12px 16px; }
+  .time-actions { grid-row: 6; }
+  .time-dates { flex-wrap: wrap; }
+  #time-now { margin-left: auto; }
+  #time-day { margin-left: auto; }
+  #sky-time span { display: none; }
+  #sky-intro { font-size: 17px; }
+}
+@media (max-width: 480px) {
+  #sky-time-panel { padding-inline: 14px; }
+  .time-dates { gap: 5px; white-space: normal; }
+  .time-dates label { display: grid; gap: 3px; flex: 1; min-width: 0; }
+  .time-dates input[type="date"] { font-size: 11px; width: 100%; padding-inline: 3px; }
+  #time-day { align-self: end; }
+  .time-position { font-size: 11px; flex-wrap: wrap; }
+  #sky-time-panel :is(.time-dates,.time-actions) button { padding-inline: 4px; }
+}
+@media (max-width: 408px) {
+  #sky-orbit .icon, #sky-fly .icon { display:none; }
+}
+@media (max-height: 525px) {
+  #sky-time-panel { bottom: 74px; max-height: calc(100dvh - 150px); }
+  #sky-intro { bottom: 25%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sky-intro { display: none; }
+}

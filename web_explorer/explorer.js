@@ -1,6 +1,6 @@
 /**
  * Synapse-Core v2.1.2 — Web Explorer View 2: Six-Zone Memory Explorer Archive Cards
- * and Persistent Right-Column Entity Version Timeline (with Append-Only Rollback).
+ * and On-Demand Entity Version Timeline (with Append-Only Rollback).
  *
  * Security invariants:
  * - Zero external CDN dependencies and strictly textContent-only DOM rendering.
@@ -12,36 +12,11 @@
 (function initSynapseExplorer(globalScope) {
   "use strict";
 
-  const shared = (globalScope && globalScope.SynapseInboxUI) || null;
-
-  const FORBIDDEN_PRIVILEGE_FIELDS = (shared && shared.FORBIDDEN_PRIVILEGE_FIELDS) || Object.freeze([
-    "caller",
-    "verified_caller",
-    "caller_profile",
-    "caller_context",
-    "caller_token",
-    "profile",
-    "profile_id",
-    "allowed_capsules",
-    "max_privacy_level",
-    "allow_write",
-    "allow_frozen_read",
-    "allow_secret_unlock",
-    "is_human",
-    "human_confirmed",
-    "actor",
-    "crypto_session",
-  ]);
+  const {
+    FORBIDDEN_PRIVILEGE_FIELDS, ZONE_LABELS, createTokenSession, memoryLink,
+    normalizeLoopbackBase, buildApiUrl, assertNoForbiddenFields, apiRequest,
+  } = typeof module !== "undefined" && module.exports ? require("./inbox.js") : globalScope.SynapseInboxUI;
   const FORBIDDEN_SET = new Set(FORBIDDEN_PRIVILEGE_FIELDS);
-
-  const ZONE_LABELS = (shared && shared.ZONE_LABELS) || Object.freeze({
-    working: "Working 短期草稿",
-    episodic: "Episodic 经历流水",
-    factual: "Factual 客观事实",
-    preference: "Preference 长期偏好",
-    summary: "Summary 阶段摘要",
-    procedural: "Procedural 执行 SOP",
-  });
 
   const VALID_ZONES = new Set(Object.keys(ZONE_LABELS));
   const VALID_STATUSES = new Set([
@@ -60,86 +35,6 @@
     if (className) node.className = className;
     if (text !== undefined && text !== null) node.textContent = String(text);
     return node;
-  }
-
-  function createTokenSession() {
-    if (shared && typeof shared.createTokenSession === "function") {
-      return shared.createTokenSession();
-    }
-    let memToken = "";
-    return {
-      get() {
-        return memToken;
-      },
-      set(raw) {
-        memToken = typeof raw === "string" ? raw.trim() : "";
-      },
-      clear() {
-        memToken = "";
-      },
-    };
-  }
-
-  function normalizeLoopbackBase(rawBase) {
-    if (shared && typeof shared.normalizeLoopbackBase === "function") {
-      return shared.normalizeLoopbackBase(rawBase);
-    }
-    const fallback = "http://127.0.0.1:8765";
-    const trimmed = typeof rawBase === "string" ? rawBase.trim().replace(/\/+$/, "") : "";
-    if (!trimmed) return fallback;
-    if (!/^https?:\/\/(127\.0\.0\.1|localhost)(:\d{1,5})?$/i.test(trimmed)) {
-      throw new Error("仅允许连接本机回环地址（127.0.0.1 / localhost）。");
-    }
-    return trimmed;
-  }
-
-  function buildApiUrl(baseUrl, path) {
-    if (shared && typeof shared.buildApiUrl === "function") {
-      return shared.buildApiUrl(baseUrl, path);
-    }
-    const safeBase = normalizeLoopbackBase(baseUrl);
-    const cleanPath = String(path || "").startsWith("/") ? String(path) : "/" + String(path || "");
-    return safeBase + cleanPath;
-  }
-
-  function assertNoForbiddenFields(obj) {
-    if (shared && typeof shared.assertNoForbiddenFields === "function") {
-      return shared.assertNoForbiddenFields(obj);
-    }
-    if (Array.isArray(obj)) {
-      for (const item of obj) assertNoForbiddenFields(item);
-      return;
-    }
-    if (obj && typeof obj === "object") {
-      for (const key of Object.keys(obj)) {
-        if (FORBIDDEN_SET.has(String(key).trim().toLowerCase())) {
-          throw new Error("Blocked forbidden privilege field in API request: " + key);
-        }
-        assertNoForbiddenFields(obj[key]);
-      }
-    }
-  }
-
-  async function apiRequest(fetchImpl, baseUrl, token, method, path, bodyObj) {
-    if (shared && typeof shared.apiRequest === "function") {
-      return shared.apiRequest(fetchImpl, baseUrl, token, method, path, bodyObj);
-    }
-    if (!token) throw new Error("请先输入本地会话 Bearer Token。");
-    const url = buildApiUrl(baseUrl, path);
-    const headers = { Authorization: "Bearer " + token };
-    const init = { method, headers };
-    if (bodyObj !== undefined) {
-      assertNoForbiddenFields(bodyObj);
-      headers["Content-Type"] = "application/json";
-      init.body = JSON.stringify(bodyObj);
-    }
-    const resp = await fetchImpl(url, init);
-    const data = await resp.json().catch(() => ({}));
-    if (!resp.ok) {
-      const code = data && data.error ? String(data.error) : "http_" + resp.status;
-      throw new Error("请求被拒绝（HTTP " + resp.status + " · " + code + "）");
-    }
-    return data;
   }
 
   function buildNodesQuery(filters) {
@@ -257,7 +152,7 @@
 
   function buildProvenanceBlock(doc, prov) {
     if (!prov || typeof prov !== "object") {
-      return createEl(doc, "div", "archive-card-meta", "来源定位：无外部文档血统（直写/内部节点）");
+      return createEl(doc, "div", "archive-card-meta", "未提供外部来源");
     }
     const parts = [
       "来源=" + String(prov.source_type || "-"),
@@ -328,29 +223,32 @@
     art.appendChild(hdr);
 
     const zLabel = ZONE_LABELS[card.zone] || String(card.zone || "-");
+    const tag = createEl(doc, "div", "archive-label");
+    tag.appendChild(createEl(doc, "span", "zone-dot zone-" + (VALID_ZONES.has(card.zone) ? card.zone : "")));
+    tag.appendChild(createEl(doc, "span", "", [card.capsule_id, zLabel, card.created_at].filter(Boolean).join(" · ")));
+    art.appendChild(tag);
+    art.appendChild(createEl(doc, "div", "archive-card-body", String(card.content || "")));
+    const details = createEl(doc, "details", "record-info");
+    details.appendChild(createEl(doc, "summary", "", "来源与版本标识"));
     const metaParts = [
-      "舱=" + String(card.capsule_id || "-"),
-      "区=" + zLabel,
       "隐私=" + String(card.privacy_level || "-"),
       "LTP=" + String(card.ltp_count || 0),
     ];
     if (card.entity_ref) metaParts.push("实体=" + String(card.entity_ref));
     if (card.slot_key) metaParts.push("槽位=" + String(card.slot_key));
     if (card.context_id) metaParts.push("特例=" + String(card.context_id));
-    art.appendChild(createEl(doc, "div", "archive-card-meta", metaParts.join(" · ")));
-
-    art.appendChild(createEl(doc, "div", "archive-card-body", String(card.content || "")));
-    art.appendChild(buildProvenanceBlock(doc, card.provenance));
+    details.appendChild(createEl(doc, "div", "archive-card-meta", metaParts.join(" · ")));
+    details.appendChild(buildProvenanceBlock(doc, card.provenance));
 
     const verParts = ["ID=" + String(card.id || "")];
     if (card.supersedes) verParts.push("supersedes=" + String(card.supersedes));
     if (card.superseded_by) verParts.push("superseded_by=" + String(card.superseded_by));
     if (card.reverted_from) verParts.push("reverted_from=" + String(card.reverted_from));
-    if (card.created_at) verParts.push("创建=" + String(card.created_at));
-    art.appendChild(createEl(doc, "div", "archive-card-meta", verParts.join(" · ")));
+    details.appendChild(createEl(doc, "div", "archive-card-meta", verParts.join(" · ")));
+    art.appendChild(details);
 
     const actions = createEl(doc, "div", "card-actions");
-    const btnNodeTl = createEl(doc, "button", "btn btn-secondary", "查看节点版本链");
+    const btnNodeTl = createEl(doc, "button", "btn btn-secondary", "节点版本");
     btnNodeTl.setAttribute("type", "button");
     btnNodeTl.addEventListener("click", () => {
       if (typeof onOpenTimeline === "function") {
@@ -364,7 +262,7 @@
     actions.appendChild(btnNodeTl);
 
     if (card.entity_ref) {
-      const btnEntTl = createEl(doc, "button", "btn btn-ghost", "查看实体时间线");
+      const btnEntTl = createEl(doc, "button", "btn btn-ghost", "实体时间线");
       btnEntTl.setAttribute("type", "button");
       btnEntTl.addEventListener("click", () => {
         if (typeof onOpenTimeline === "function") {
@@ -381,8 +279,19 @@
       });
       actions.appendChild(btnEntTl);
     }
+    for (const destination of ["graph", "sky"]) {
+      const link = memoryLink(doc, card, destination);
+      if (link) actions.appendChild(link);
+    }
     art.appendChild(actions);
     return art;
+  }
+
+  function matchesText(card, term) {
+    if (!term) return true;
+    const keys = card.locked || card.privacy_level === "vault_secret"
+      ? [card.public_alias, card.id] : [card.title, card.content, card.id];
+    return keys.some(s => typeof s === "string" && s.toLowerCase().includes(term));
   }
 
   function renderArchiveCards(doc, data, opts) {
@@ -393,22 +302,26 @@
 
     const rawNodes = Array.isArray(data && data.nodes) ? data.nodes : [];
     const tagQuery = (opts && opts.tagQuery) || "";
-    const filtered = filterNodesByTag(rawNodes, tagQuery);
+    const term = opts?.textQuery?.trim().toLowerCase();
+    const filtered = filterNodesByTag(rawNodes, tagQuery).filter(row => matchesText(row, term));
     const total = Number((data && data.total) || 0);
     const offset = Number((data && data.offset) || 0);
     const limit = Number((data && data.limit) || 50);
 
     if (summaryEl) {
-      const tagNote = tagQuery ? "（标签过滤后 " + filtered.length + " 条）" : "";
+      const tagNote = tagQuery || term ? " · 本页匹配 " + filtered.length + " 条" : "";
       summaryEl.textContent =
-        "共 " + total + " 条匹配 · 本页显示 " + filtered.length + " 条" + tagNote + " · 偏移 " + offset;
+        "共 " + total + " 条 · 第 " + (Math.floor(offset / limit) + 1) + " 页 · 本页 " + rawNodes.length + " 条" + tagNote;
     }
     if (prevBtn) prevBtn.disabled = offset <= 0;
-    if (nextBtn) nextBtn.disabled = offset + limit >= total;
+    if (nextBtn) nextBtn.disabled = offset + limit >= total || offset + limit > 100000;
+    if (summaryEl && offset + limit < total && offset + limit > 100000) {
+      summaryEl.textContent += " · 已达分页上限，请细化筛选";
+    }
     if (!listEl) return;
 
     if (filtered.length === 0) {
-      listEl.replaceChildren(createEl(doc, "div", "mini-card-meta", "当前筛选条件下无可见记忆档案。"));
+      listEl.replaceChildren(createEl(doc, "div", "mini-card-meta", "本页没有匹配的档案，请调整筛选条件或页码。"));
       return;
     }
 
@@ -443,15 +356,19 @@
 
     item.appendChild(createEl(doc, "div", "archive-card-body", String(node.content || "")));
 
+    if (node.created_at) item.appendChild(createEl(doc, "time", "archive-card-meta", node.created_at));
+    const info = createEl(doc, "details", "record-info");
+    info.appendChild(createEl(doc, "summary", "", "来源与版本标识"));
     const links = createEl(doc, "div", "timeline-links");
     links.appendChild(createEl(doc, "span", "", "ID=" + String(node.id || "")));
     if (node.supersedes) links.appendChild(createEl(doc, "span", "", "← 前驱 supersedes=" + String(node.supersedes)));
     if (node.superseded_by) links.appendChild(createEl(doc, "span", "", "→ 后继 superseded_by=" + String(node.superseded_by)));
     if (node.reverted_from) links.appendChild(createEl(doc, "span", "", "↩ 回滚源自 reverted_from=" + String(node.reverted_from)));
-    if (node.created_at) links.appendChild(createEl(doc, "span", "", "时间=" + String(node.created_at)));
-    item.appendChild(links);
-
-    if (node.provenance) item.appendChild(buildProvenanceBlock(doc, node.provenance));
+    info.appendChild(links);
+    if (node.provenance) info.appendChild(buildProvenanceBlock(doc, node.provenance));
+    item.appendChild(info);
+    const jump = memoryLink(doc, node);
+    if (jump) item.appendChild(jump);
 
     if (!isHead && canRollback) {
       const btnWrap = createEl(doc, "div", "card-actions");
@@ -481,16 +398,14 @@
         doc,
         "span",
         hasCycle ? "badge badge-err" : "badge badge-ok",
-        hasCycle ? "警告：检测到版本环路（has_cycle=true）" : "无环验证 PASS（单向不可变 DAG）"
+        hasCycle ? "警告：检测到版本环路（has_cycle=true）" : "版本链无环"
       );
       const summary = createEl(
         doc,
         "span",
         "section-hint",
-        " · 模式=" + String((timelineData && timelineData.mode) || "-")
-          + " · 舱=" + String((timelineData && timelineData.capsule_id) || "-")
-          + (timelineData && timelineData.entity_ref ? " · 实体=" + String(timelineData.entity_ref) : "")
-          + " · 共 " + String((timelineData && timelineData.total_nodes) || 0) + " 节点 / " + chains.length + " 条版本链"
+        (timelineData.mode === "node" ? "按节点" : "按实体") + " · "
+          + String(timelineData.total_nodes || 0) + " 个节点 · " + chains.length + " 条版本链"
       );
       statusEl.replaceChildren(cycleBadge, summary);
     }
@@ -520,20 +435,21 @@
           doc,
           "div",
           "mini-card-title",
-          "槽位=" + String(ch.slot_key || "standalone")
-            + " · 作用域=" + String(ch.binding_scope || "-")
-            + " · 版本数=" + String(ch.length || nodes.length)
+          [timelineData.capsule_id, timelineData.entity_ref, ch.slot_key || "独立记忆"].filter(Boolean).join(" · ")
             + (headNode && headNode.capsule_status === "frozen" ? " · 已封存只读" : "")
         )
       );
-      chHdr.appendChild(
+      const identifiers = createEl(doc, "details", "record-info");
+      identifiers.appendChild(createEl(doc, "summary", "", (ch.length || nodes.length) + " 个版本 · 查看版本链标识"));
+      identifiers.appendChild(
         createEl(
           doc,
           "span",
           "section-hint",
-          "Root=" + String(ch.root_id || "-") + " → Head=" + String(headId || "-")
+          "作用域 " + String(ch.binding_scope || "-") + " · Root=" + String(ch.root_id || "-") + " → Head=" + String(headId || "-")
         )
       );
+      chHdr.appendChild(identifiers);
       box.appendChild(chHdr);
 
       const steps = createEl(doc, "div", "timeline-steps");
@@ -576,6 +492,7 @@
     const capIn = doc.getElementById("timeline-capsule-input");
     const entIn = doc.getElementById("timeline-entity-input");
     const slotIn = doc.getElementById("timeline-slot-input");
+    doc.getElementById("timeline-frozen-check").checked = Boolean(opts.includeFrozen);
     if (opts.mode === "node") {
       if (nodeIn) nodeIn.value = opts.nodeId || "";
       if (capIn) capIn.value = "";
@@ -610,23 +527,13 @@
     setNotice("");
   }
 
-  function bindExplorerDomEvents(doc, win, ctx) {
-    const authForm = doc.getElementById("auth-form");
-    const tokenInput = doc.getElementById("token-input");
-    const clearBtn = doc.getElementById("clear-token-btn");
+  function bindExplorerDomEvents(doc, ctx) {
     const filterForm = doc.getElementById("explorer-filter-form");
     const resetBtn = doc.getElementById("explorer-reset-btn");
     const prevBtn = doc.getElementById("explorer-page-prev");
     const nextBtn = doc.getElementById("explorer-page-next");
     const tlForm = doc.getElementById("timeline-lookup-form");
 
-    if (authForm) {
-      authForm.addEventListener("submit", (ev) => {
-        ev.preventDefault();
-        ctx.onAuthSubmit(tokenInput ? tokenInput.value : "");
-      });
-    }
-    if (clearBtn) clearBtn.addEventListener("click", () => ctx.onClearSession());
     if (filterForm) {
       filterForm.addEventListener("submit", (ev) => {
         ev.preventDefault();
@@ -659,155 +566,232 @@
         });
       });
     }
-    const expTab = doc.querySelector('.nav-tab[data-view="explorer"]');
-    if (expTab) expTab.addEventListener("click", () => ctx.onTabActivated());
-    if (win && typeof win.addEventListener === "function") {
-      win.addEventListener("synapse:select-capsule", (ev) => {
-        const capId = ev && ev.detail && ev.detail.capsuleId ? String(ev.detail.capsuleId) : "";
-        ctx.onSelectCapsuleShortcut(capId);
-      });
-    }
   }
 
-  function wireBrowserExplorer() {
-    if (typeof document === "undefined" || typeof window === "undefined") return;
-    const tokenSession = createTokenSession();
-    const apiInput = document.getElementById("api-base-input");
-    const tlFeedback = document.getElementById("timeline-feedback");
-    const capDatalist = document.getElementById("explorer-capsule-options");
+  function mount(request) {
+    const byId = id => document.getElementById(id);
+    const tlFeedback = byId("timeline-feedback");
+    const drawer = byId("timeline-drawer");
+    const filter = byId("explorer-filter-form");
+    const search = byId("archive-find");
+    const scope = byId("archive-scope");
+    const counts = byId("explorer-count-summary");
+    const toggle = byId("toggle-timeline");
+    let page = null, criteria = null, opener = null;
+    let cardsRevision = 0;
+    let chainRevision = 0;
     let currentOffset = 0;
-    let hasLoadedCards = false;
     let selectedNodeId = "";
 
-    const getBase = () => {
-      if (apiInput && apiInput.value) return apiInput.value;
-      return shared && typeof shared.resolveDefaultApiBase === "function"
-        ? shared.resolveDefaultApiBase(window.location)
-        : "http://127.0.0.1:8765";
-    };
+    function panel(open) {
+      drawer.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      if (open) {
+        if (!drawer.contains(document.activeElement)) opener = document.activeElement;
+        drawer.scrollTop = 0;
+        if (window.innerWidth <= 1080 || document.activeElement === toggle) byId("timeline-heading").focus();
+      } else {
+        drawer.dispatchEvent(new Event("timelineclose"));
+        const focus = opener?.isConnected && opener.closest(".archive-card") ? opener : toggle;
+        focus.focus();
+        opener = null;
+      }
+    }
+    toggle.addEventListener("click", () => panel(drawer.hidden));
+    byId("close-timeline").addEventListener("click", () => panel(false));
+    drawer.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !e.isComposing) panel(false);
+    });
+
+    function filtersOpen(open) {
+      filter.hidden = !open;
+      byId("archive-filter-toggle").setAttribute("aria-expanded", String(open));
+    }
+    byId("archive-filter-toggle").addEventListener("click", () => {
+      filtersOpen(filter.hidden);
+      if (!filter.hidden) byId("explorer-capsule-filter").focus();
+    });
+    filter.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || e.isComposing) return;
+      filtersOpen(false);
+      byId("archive-filter-toggle").focus();
+    });
+    function renderScope() {
+      const statusLabels = { active:"当前活跃", all:"全部版本", candidate:"待审候选", superseded:"已被替代",
+        rejected:"已驳回", archived:"已归档", conflict_quarantined:"冲突隔离" };
+      const labels = [
+        criteria.capsuleId, criteria.zone && ZONE_LABELS[criteria.zone], criteria.entityRef,
+        statusLabels[criteria.effectiveStatus], criteria.trustTier,
+        criteria.immune && (criteria.immune === "true" ? "免疫" : "可衰减"),
+        criteria.tagQuery && "本页标签 · " + criteria.tagQuery,
+        criteria.includeSecretStubs && "含锁定存根", criteria.includeFrozen && "含封存",
+      ].filter(Boolean);
+      scope.replaceChildren(...labels.map(label => createEl(document, "span", "", label)));
+    }
+    function draw() {
+      if (!page) return;
+      renderArchiveCards(document, page, {
+        tagQuery: criteria.tagQuery, textQuery: search.value, selectedNodeId, onOpenTimeline: handleOpenTimeline,
+      });
+    }
+    search.addEventListener("input", draw);
+    byId("explorer-reset-btn").addEventListener("click", () => { search.value = ""; });
+
     const setNotice = (msg) => {
       if (!tlFeedback) return;
       tlFeedback.hidden = !msg;
       tlFeedback.textContent = msg ? String(msg) : "";
     };
 
-    async function populateCapsules() {
-      const tok = tokenSession.get();
-      if (!tok || !capDatalist) return;
-      try {
-        const ov = await apiRequest(
-          window.fetch.bind(window), getBase(), tok, "GET", "/v1/explorer/overview?include_doctor=false"
-        );
-        const ids = ["core_self", ...((ov && ov.capsules) || []).map((c) => String(c.capsule_id))];
-        const opts = Array.from(new Set(ids)).map((id) => {
-          const o = createEl(document, "option");
-          o.setAttribute("value", id);
-          return o;
-        });
-        capDatalist.replaceChildren(...opts);
-      } catch (_ignored) {
-        // Non-blocking datalist hint
+    async function refreshCards(reuse = false) {
+      const revision = ++cardsRevision;
+      if (!reuse || !criteria) {
+        criteria = readFiltersFromDom(document, currentOffset);
+        renderScope();
       }
-    }
-
-    async function refreshCards() {
-      const tok = tokenSession.get();
-      if (!tok) return;
-      const filters = readFiltersFromDom(document, currentOffset);
+      page = null;
+      byId("explorer-cards-list").replaceChildren();
+      byId("explorer-page-prev").disabled = byId("explorer-page-next").disabled = true;
+      counts.textContent = "正在载入档案…";
       try {
-        const data = await apiRequest(window.fetch.bind(window), getBase(), tok, "GET", buildNodesQuery(filters));
-        hasLoadedCards = true;
-        renderArchiveCards(document, data, {
-          tagQuery: filters.tagQuery,
-          selectedNodeId,
-          onOpenTimeline: handleOpenTimeline,
-        });
+        const data = await request("GET", buildNodesQuery({ ...criteria, offset: currentOffset }));
+        if (revision !== cardsRevision) return;
+        if (!Array.isArray(data?.nodes) || !Number.isSafeInteger(data.total) || data.offset !== currentOffset) {
+          throw new Error("未取得有效档案，请重新筛选。");
+        }
+        page = data;
+        draw();
       } catch (err) {
-        const summaryEl = document.getElementById("explorer-count-summary");
-        if (summaryEl) summaryEl.textContent = err instanceof Error ? err.message : "档案加载失败";
+        if (err.name === "AbortError") return;
+        if (revision !== cardsRevision) return;
+        counts.textContent = err instanceof Error ? err.message : "档案加载失败";
+        filtersOpen(true);
       }
     }
 
     async function handleOpenTimeline(opts) {
-      const tok = tokenSession.get();
-      if (!tok) {
-        setNotice("请先在顶部输入本地会话 Token 并连接。");
-        return;
-      }
+      const revision = ++chainRevision;
+      panel(true);
+      byId("timeline-status").replaceChildren();
+      byId("timeline-chains").replaceChildren();
       selectedNodeId = opts.selectedCardId || (opts.mode === "node" ? String(opts.nodeId || "").trim() : selectedNodeId);
       highlightSelectedCard(document, selectedNodeId);
       syncTimelineInputs(document, opts);
-      if (!opts.preserveNotice) setNotice("正在查询不可变版本链...");
+      if (!opts.preserveNotice) setNotice("正在查询版本链…");
       try {
-        const tlData = await apiRequest(window.fetch.bind(window), getBase(), tok, "GET", buildTimelineQuery(opts));
+        const tlData = await request("GET", buildTimelineQuery(opts));
+        if (revision !== chainRevision) return;
         renderTimeline(document, tlData, handleRollback);
+        const options = document.getElementById("timeline-options");
+        if (options.contains(document.activeElement)) options.querySelector("summary").focus();
+        options.open = false;
+        document.querySelector("#view-explorer .right-column").scrollTop = 0;
         if (!opts.preserveNotice) setNotice("");
       } catch (err) {
-        setNotice(err instanceof Error ? err.message : "时间线查询失败");
+        if (err.name === "AbortError") return;
+        if (revision === chainRevision) {
+          byId("timeline-options").open = true;
+          setNotice((opts.preserveNotice ? "回滚已提交，未能刷新时间线。" : "") + err.message);
+        }
       }
     }
 
     async function handleRollback(opts) {
-      const tok = tokenSession.get();
       try {
         const body = buildRollbackPayload(opts);
-        const res = await apiRequest(window.fetch.bind(window), getBase(), tok, "POST", "/v1/explorer/rollback", body);
-        setNotice(
-          "不可变追加回滚成功：新节点 " + String(res.new_node_id)
-            + "（supersedes=" + String(res.supersedes)
-            + "，reverted_from=" + String(res.reverted_from)
-            + "）；历史 .md 原文件哈希保持不变。"
-        );
+        const res = await request("POST", "/v1/explorer/rollback", body);
+        setNotice("已追加回滚版本 " + String(res.new_node_id));
         await Promise.all([
           handleOpenTimeline({ mode: "node", nodeId: res.new_node_id, preserveNotice: true }),
-          refreshCards(),
+          refreshCards(true),
         ]);
       } catch (err) {
+        if (err.name === "AbortError") return;
         setNotice(err instanceof Error ? err.message : "追加回滚失败");
       }
     }
 
-    bindExplorerDomEvents(document, window, {
-      onAuthSubmit(rawToken) {
-        tokenSession.set(rawToken);
+    bindExplorerDomEvents(document, {
+      onFilterApply() {
         currentOffset = 0;
-        hasLoadedCards = false;
-        populateCapsules();
+        filtersOpen(false);
+        byId("archive-filter-toggle").focus();
         refreshCards();
       },
-      onClearSession() {
-        tokenSession.clear();
-        currentOffset = 0;
-        hasLoadedCards = false;
+      onPageStep(delta) {
+        currentOffset = Math.max(0, currentOffset + delta);
+        byId("explorer-heading").focus();
+        refreshCards(true);
+      },
+      onOpenTimeline: handleOpenTimeline,
+    });
+
+    return {
+      panel,
+      locateNode(nodeId) {
+        handleOpenTimeline({ mode: "node", nodeId });
+      },
+      open(filters) {
+        if (filters) {
+          filter.reset();
+          filtersOpen(false);
+          search.value = "";
+          if (filters.zone) {
+            byId("explorer-zone-filter").value = filters.zone;
+            byId("explorer-status-filter").value = "all";
+          }
+          if (filters.capsuleId) byId("explorer-capsule-filter").value = filters.capsuleId;
+          currentOffset = 0;
+          drawer.hidden = true;
+          toggle.setAttribute("aria-expanded", "false");
+          selectedNodeId = "";
+        }
+        if (filters || !page) refreshCards(!filters);
+      },
+      invalidate() {
+        cardsRevision++;
+        chainRevision++;
+        page = null;
         selectedNodeId = "";
         clearExplorerViewDom(document, setNotice);
+        byId("timeline-options").open = true;
+        if (!byId("view-explorer").hidden) refreshCards(true);
       },
-      onFilterApply() { currentOffset = 0; refreshCards(); },
-      onPageStep(delta) { currentOffset = Math.max(0, currentOffset + delta); refreshCards(); },
-      onOpenTimeline: handleOpenTimeline,
-      onTabActivated() {
-        if (tokenSession.get() && !hasLoadedCards) refreshCards();
-      },
-      onSelectCapsuleShortcut(capsuleId) {
-        const capFilter = document.getElementById("explorer-capsule-filter");
-        if (capFilter) capFilter.value = capsuleId;
+      clear() {
+        cardsRevision++;
+        chainRevision++;
         currentOffset = 0;
-        if (tokenSession.get()) refreshCards();
+        page = criteria = opener = null;
+        drawer.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+        filtersOpen(false);
+        search.value = "";
+        scope.replaceChildren();
+        selectedNodeId = "";
+        document.getElementById("explorer-filter-form").reset();
+        document.getElementById("timeline-lookup-form").reset();
+        document.getElementById("timeline-options").open = true;
+        document.getElementById("explorer-page-prev").disabled = true;
+        document.getElementById("explorer-page-next").disabled = true;
+        clearExplorerViewDom(document, setNotice);
       },
-    });
+    };
   }
 
   const exportsObj = {
+    mount,
     FORBIDDEN_PRIVILEGE_FIELDS,
     ZONE_LABELS,
     apiRequest,
     assertNoForbiddenFields,
     buildApiUrl,
     buildNodesQuery,
+    buildProvenanceBlock,
     buildRollbackPayload,
     buildTimelineQuery,
     createTokenSession,
     filterNodesByTag,
+    matchesText,
     normalizeLoopbackBase,
     renderArchiveCards,
     renderTimeline,
@@ -817,12 +801,5 @@
     module.exports = exportsObj;
   } else {
     globalScope.SynapseExplorerUI = exportsObj;
-    if (typeof document !== "undefined") {
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", wireBrowserExplorer);
-      } else {
-        wireBrowserExplorer();
-      }
-    }
   }
 })(typeof globalThis !== "undefined" ? globalThis : window);
