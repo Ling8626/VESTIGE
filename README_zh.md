@@ -130,11 +130,24 @@ python3 -m http.server 8766 --bind 127.0.0.1 --directory web_explorer
 
 浏览器打开 `http://127.0.0.1:8766/`，输入 `owner_human` 会话 Token（仅存内存）点击「连接」即可进入三维记忆星海，并可随时切入工作台。
 
-### 5. 接入 MCP 客户端
+### 5. 通过 MCP 接入各主流 AI 工具（Claude / Cursor / Windsurf / VS Code / Codex / Gemini）
 
-复制 [`examples/mcp_config.example.json`](./examples/mcp_config.example.json)，将 `/path/to/VESTIGE` 与 `/path/to/Synapse-Memory-Vault` 替换为你的实际路径后填入客户端配置。服务按 `--caller-profile` 启动绑定权限，暴露以下 8 项标准 MCP 工具：
+VESTIGE 内置标准 `stdio` MCP 服务（`synapse-mcp` / `python -m synapse_core.interfaces.mcp_server`），支持多个 AI 工具以独立最小权限并发共享同一个本地记忆库：
 
-`memory_digest`、`memory_retain`、`memory_recall`、`memory_feedback`、`memory_inspect_entity`、`memory_doctor`、`memory_sleep_prepare`、`memory_sleep_commit`。
+| AI 工具 / 客户端 | 配置文件或命令 | 格式 |
+| :--- | :--- | :--- |
+| **Claude Desktop** | `claude_desktop_config.json` | `mcpServers` JSON |
+| **Claude Code** | `claude mcp add --scope user synapse-core ...` 或 `.mcp.json` | CLI / `mcpServers` JSON |
+| **Cursor** | `~/.cursor/mcp.json` 或 `.cursor/mcp.json` | `mcpServers` JSON |
+| **Windsurf** | `~/.codeium/windsurf/mcp_config.json` | `mcpServers` JSON |
+| **VS Code (Copilot)** | `.vscode/mcp.json` | `servers`（`type: "stdio"`）JSON |
+| **Codex CLI** | `~/.codex/config.toml` | `[mcp_servers.synapse-core]` TOML |
+| **Gemini CLI / 通用客户端** | `~/.gemini/settings.json` / `mcp_config.json` | `mcpServers` JSON |
+
+复制 [`examples/mcp_config.example.json`](./examples/mcp_config.example.json)，将 `/path/to/VESTIGE` 与 `/path/to/Synapse-Memory-Vault` 替换为本机绝对路径，并用 `--caller-profile` 绑定 `vault.yaml` 中配置的最小权限身份。
+
+- **暴露的 8 项标准 MCP 工具**：`memory_digest`、`memory_retain`、`memory_recall`、`memory_feedback`、`memory_inspect_entity`、`memory_doctor`、`memory_sleep_prepare`、`memory_sleep_commit`。
+- **完整分工具接入教程（含可直接复制的配置、多宿主权限隔离、推荐记忆规则与排错）**：详见 **[`docs/MCP_INTEGRATION_zh.md`](./docs/MCP_INTEGRATION_zh.md)**（[English](./docs/MCP_INTEGRATION.md)）。
 
 ---
 

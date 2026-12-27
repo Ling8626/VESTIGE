@@ -130,11 +130,24 @@ python3 -m http.server 8766 --bind 127.0.0.1 --directory web_explorer
 
 Open `http://127.0.0.1:8766/`, enter your `owner_human` Bearer token in memory, and click **Connect** to enter the 3D Memory Universe (or switch seamlessly to the Workbench).
 
-### 5. Connect an MCP Host
+### 5. Connect AI Tools via MCP (Claude / Cursor / Windsurf / VS Code / Codex / Gemini)
 
-Copy [`examples/mcp_config.example.json`](./examples/mcp_config.example.json), update `/path/to/VESTIGE` and `/path/to/Synapse-Memory-Vault`, and register it with your MCP-compatible host. The server exposes 8 governance-enforced tools bound to `--caller-profile`:
+VESTIGE provides a standard `stdio` MCP server (`synapse-mcp` / `python -m synapse_core.interfaces.mcp_server`) so multiple AI tools can safely share the same local Memory-Vault concurrently with per-client least-privilege ACLs:
 
-`memory_digest`, `memory_retain`, `memory_recall`, `memory_feedback`, `memory_inspect_entity`, `memory_doctor`, `memory_sleep_prepare`, `memory_sleep_commit`.
+| AI Tool / Host | Config File / Command | Format |
+| :--- | :--- | :--- |
+| **Claude Desktop** | `claude_desktop_config.json` | `mcpServers` JSON |
+| **Claude Code** | `claude mcp add --scope user synapse-core ...` or `.mcp.json` | CLI / `mcpServers` JSON |
+| **Cursor** | `~/.cursor/mcp.json` or `.cursor/mcp.json` | `mcpServers` JSON |
+| **Windsurf** | `~/.codeium/windsurf/mcp_config.json` | `mcpServers` JSON |
+| **VS Code (Copilot)** | `.vscode/mcp.json` | `servers` (`type: "stdio"`) JSON |
+| **Codex CLI** | `~/.codex/config.toml` | `[mcp_servers.synapse-core]` TOML |
+| **Gemini CLI / Generic** | `~/.gemini/settings.json` / `mcp_config.json` | `mcpServers` JSON |
+
+Copy [`examples/mcp_config.example.json`](./examples/mcp_config.example.json), replace `/path/to/VESTIGE` and `/path/to/Synapse-Memory-Vault` with absolute paths, and bind `--caller-profile` to a profile defined in `vault.yaml`.
+
+- **8 Governance-Enforced MCP Tools**: `memory_digest`, `memory_retain`, `memory_recall`, `memory_feedback`, `memory_inspect_entity`, `memory_doctor`, `memory_sleep_prepare`, `memory_sleep_commit`.
+- **Full Step-by-Step Guide (copy-paste configs, multi-agent profiles, recommended agent rules & troubleshooting)**: see **[`docs/MCP_INTEGRATION.md`](./docs/MCP_INTEGRATION.md)** ([中文版](./docs/MCP_INTEGRATION_zh.md)).
 
 ---
 
